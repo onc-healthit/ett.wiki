@@ -11,7 +11,7 @@ The wiki itself is actually a mercurial repository, which means you can clone it
 Go ahead and try:
 
 ```
-$ hg clone https://jperugini@bitbucket.org/jperugini/ett/wiki
+$ hg clone https://github.com/edge-tool/ett.git
 ```
 
 Wiki pages are normal files, with the .md extension. You can edit them locally, as well as creating new ones.
@@ -43,10 +43,10 @@ Have fun!
 
 Index:
 
-[Compile and Install](https://bitbucket.org/jperugini/ett/wiki/Compile%20and%20install%20ETT%20on%20server)
+[Compile and Install](https://github.com/edge-tool/ett/wiki/Compile-and-install-ETT-on-server)
 
-[Ports and Instances](https://bitbucket.org/jperugini/ett/wiki/Ports%20and%20Instances)
+[Ports and Instances](https://github.com/edge-tool/ett/wiki/Ports-and-Instances)
 
-[Database Schema](https://bitbucket.org/jperugini/ett/wiki/Database%20Schema)
+[Database Schema](https://github.com/edge-tool/ett/wiki/Database-Schema)
 
-[FAQ](https://bitbucket.org/jperugini/ett/wiki/FAQ)
+[FAQ](https://github.com/edge-tool/ett/wiki/FAQ)
