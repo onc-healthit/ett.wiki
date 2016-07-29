@@ -1,5 +1,5 @@
 Database: "direct"
-
+<pre>
 CREATE TABLE DirectEmail
 (
 DirectEmailID varchar(255) NOT NULL,
@@ -211,3 +211,14 @@ ReportType int,
 PRIMARY KEY (XDRReportItemID),
 FOREIGN KEY (XDRTestStepID) REFERENCES XDRTestStep(XDRTestStepID)
 );
+
+CREATE TABLE XDRVanilla (
+XDRVanillaID varchar(255) NOT NULL,
+Request blob,
+Response blob,
+SamlReport blob,
+SimId varchar(255),
+Timestamp varchar(255)
+);
+
+</pre>
