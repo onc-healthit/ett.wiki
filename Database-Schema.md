@@ -218,7 +218,8 @@ Request blob,
 Response blob,
 SamlReport blob,
 SimId varchar(255),
-Timestamp varchar(255)
+Timestamp varchar(255),
+PRIMARY KEY (XDRVanillaID)
 );
 
 </pre>
