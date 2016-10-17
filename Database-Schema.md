@@ -212,14 +212,16 @@ PRIMARY KEY (XDRReportItemID),
 FOREIGN KEY (XDRTestStepID) REFERENCES XDRTestStep(XDRTestStepID)
 );
 
+
 CREATE TABLE XDRVanilla (
 XDRVanillaID varchar(255) NOT NULL,
-Request blob,
-Response blob,
+Request mediumblob,
+Response mediumblob,
 SamlReport blob,
 SimId varchar(255),
 Timestamp varchar(255),
 PRIMARY KEY (XDRVanillaID)
 );
+
 
 </pre>
