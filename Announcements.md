@@ -1,0 +1,20 @@
+ONC's Transport Testing Platform provides transport and content validation for the 2014-2015 Edition health IT certification program. The initial version includes the Edge Testing Tool developed by NIST. Future versions of the platform will include API testing, FHIR, and other transport validation tools.
+
+The current release schedule for usability improvements is as follows:
+
+
+* Release 1.1.1 October 6
+
+
+* Release 1.1.2 October 20
+
+
+* Release 1.1.3 November 17
+
+
+* Release 1.2 December 19
+
+
+
+
+C-CDA Validator updates will be provided on the last Monday of each month. 
