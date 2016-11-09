@@ -13,8 +13,8 @@
 
 ## Direct Edge -- SMTP/POP/IMAP ##
 
-* Q:
-    * A:
+* Q: Placeholder for now
+    * A: Placeholder for now
 
 ## Direct Edge -- XDR ##
 
