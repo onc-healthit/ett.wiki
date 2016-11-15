@@ -33,6 +33,18 @@
 * Q: For XDR Test Case 7 why do we not enter a full endpoint?
     * A: Ordinarily, ETT tracks the incoming messages via the Direct Address block. However, in this case, the SUT is supposed to stop the communication before a message is sent because the certificate is bad. Since the message should not come through, we will not have access to the Direct Address.  Therefore the ETT asks for the IP  address and tracks through that.   Since this is happening at the socket level, the full path for an endpoint is not applicable.
 
+* Q: Where is the functionality in the ETT for testing the two requirements listed below referenced in the test procedure (https://www.healthit.gov/sites/default/files/170_315h2_Direct_Project_Edge_Protocol_and_XDRXDM_v1_2.pdf)?
+
+170.315(h)(2)(i)(B) Send Using SOAP + XDR
+
+170.315(h)(2)(i)(B) Receive Using SOAP + XDR
+
+    * A: That functionality is under "Edge Testing" from the ETT main menu, then the "XDR Test Cases" navbar link at the top of the page.
+
+* Q: Are there online tutorials to use for the Edge Testing Tool?
+
+    * A: Online tutorials:  http://edge.nist.gov:11080/video_demos.html
+
 ## XDM ##
 
 * Q:
@@ -61,3 +73,17 @@
 
      The list of medications can be part of the Medications section or the 
 Discharge medications sections.
+* Q: Where can ATLs download the latest release of the ETT for local installation? 
+
+    * A: The current release packages are available here: 
+https://github.com/siteadmin/ett/releases
+
+* Q: Now that the ETT has transitioned to hosting by SITE what inbound IPs and Ports are utilized?
+
+    * A: The port configuration remain the same, and the information regarding the URLs/certificates/endpoints are in this ONC announcement below - 
+
+https://groups.google.com/d/msg/edge-test-tool/MZBY5UPsOPE/1RJkv-n8AwAJ
+
+
+
+
