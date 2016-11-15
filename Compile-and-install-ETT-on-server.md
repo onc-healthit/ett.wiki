@@ -12,3 +12,5 @@ Here are the steps to compile and install ETT on hit-dev.nist.gov / edge.nist.go
 4. Move the new jar to /sites/ett/ett.jar
 5. Restart the app  
 `sudo service ett start`
+
+[this will be updated]
