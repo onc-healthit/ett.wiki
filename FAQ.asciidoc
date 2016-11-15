@@ -37,7 +37,7 @@
 
      The tool accepts wrapped or unwrapped because of backward compatibility with the previous round of certification where wrapped was optional. Information on whether the message was wrapped or unwrapped is contained in the validation report. 
 
-Those edge test cases won't produce separate validation reports.
+     Those edge test cases won't produce separate validation reports.
 
 ## Direct Edge -- SMTP/POP/IMAP ##
 
