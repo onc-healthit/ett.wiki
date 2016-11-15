@@ -17,8 +17,8 @@
     * A: Use:
       https://edge.nist.gov/ett/#/direct 
       If you are using CCDA R1.1, the direct address is in the left hand column. 
-      If you are using CCDA R2.1, the direct address will be generated when you select the document you are       conforming     to.  Use the widget to select 
-      the document and the direct to address will appear underneath it.
+      If you are using CCDA R2.1, the direct address will be generated when you select the document you
+      are conforming to.  Use the widget to select the document and the direct to address will appear underneath it.
 
 ## Direct Edge -- SMTP/POP/IMAP ##
 
