@@ -41,10 +41,20 @@
 
     * A: That functionality is under "Edge Testing" from the ETT main menu, then the "XDR Test Cases" navbar link at the top of the page.
 
-* Q: Are there online tutorials to use for the Edge Testing Tool?
+* Q: In order to pass XDR Test Case 1, is it necessary to create XDR requests which include the selected document? Where can these samples be found? 
+    * A: If you navigate to:
+ https://ttpedge.sitenv.org/ttp/#/validators,
 
-    * A: Online tutorials:  http://edge.nist.gov:11080/video_demos.html
+select CCDA R2.1 Validator, then download all files. The samples can be found in the download under:
+ \CDAs\2015-Certification-C-CDA-Test-Data-master\Receiver SUT Test Data
 
+ Alternatively, the file is also at:
+ https://github.com/siteadmin/2015-Certification-C-CDA-Test-Data/tree/master
+
+* Q: Specific tests require the SUT to receive an XDR message, translate it, then send back to the ETT via Direct. The sender address of the outgoing Direct message is supposed to match up with the address that we pre-registered, but the direct:to and direct:from fields in the received XDR message both contain the address testc...@edge.nist.gov.
+
+So, my understanding is that we must implement a workaround to change the sender address on the outgoing side. Is that correct? 
+    * A: Functionality is being added to make the direct from information configurable from the UI in the HISP XDR test cases.  This is not deployed yet on edge.nist.gov, but is being worked on and tested on our development/test server: <https://hit-dev.nist.gov:11081/ett/#/home>.
 ## XDM ##
 
 * Q:
@@ -82,8 +92,10 @@ https://github.com/siteadmin/ett/releases
 
     * A: The port configuration remain the same, and the information regarding the URLs/certificates/endpoints are in this ONC announcement below - 
 
-https://groups.google.com/d/msg/edge-test-tool/MZBY5UPsOPE/1RJkv-n8AwAJ
+     https://groups.google.com/d/msg/edge-test-tool/MZBY5UPsOPE/1RJkv-n8AwAJ
 
 
+* Q: Are there online tutorials to use for the Edge Testing Tool?
 
+    * A: Online tutorials:  http://edge.nist.gov:11080/video_demos.html
 
