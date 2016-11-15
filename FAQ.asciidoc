@@ -14,8 +14,7 @@
 * Q: The proctor sheet states: “using the health module functionality, the user sends an encrypted and signed direct “wrapped” message payload to the ETT Direct to email address.”
      Where is the ETT Direct to email address?
    
-    * A: Use:
-      https://edge.nist.gov/ett/#/direct 
+    * A: Use: https://edge.nist.gov/ett/#/direct 
       If you are using CCDA R1.1, the direct address is in the left hand column. 
       If you are using CCDA R2.1, the direct address will be generated when you select the document you
       are conforming to.  Use the widget to select the document and the direct to address will appear underneath it.
