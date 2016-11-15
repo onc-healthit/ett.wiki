@@ -33,9 +33,9 @@
 
     * A: The Direct section of the tool always returns validation reports because it has no programmatic way of knowing what the endpoint is being used for. 
 
-If the test you are running doesn't need a validation report, the validation report can be ignored. 
+     If the test you are running doesn't need a validation report, the validation report can be ignored. 
 
-The tool accepts wrapped or unwrapped because of backward compatibility with the previous round of certification where wrapped was optional. Information on whether the message was wrapped or unwrapped is contained in the validation report. 
+     The tool accepts wrapped or unwrapped because of backward compatibility with the previous round of certification where wrapped was optional. Information on whether the message was wrapped or unwrapped is contained in the validation report. 
 
 Those edge test cases won't produce separate validation reports.
 
