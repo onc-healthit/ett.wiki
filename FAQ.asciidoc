@@ -45,15 +45,16 @@
     * A: If you navigate to:
  https://ttpedge.sitenv.org/ttp/#/validators,
 
-select CCDA R2.1 Validator, then download all files. The samples can be found in the download under:
+     select CCDA R2.1 Validator, then download all files. The samples can be found in the download under:
  \CDAs\2015-Certification-C-CDA-Test-Data-master\Receiver SUT Test Data
 
- Alternatively, the file is also at:
+     Alternatively, the file is also at:
  https://github.com/siteadmin/2015-Certification-C-CDA-Test-Data/tree/master
 
 * Q: Specific tests require the SUT to receive an XDR message, translate it, then send back to the ETT via Direct. The sender address of the outgoing Direct message is supposed to match up with the address that we pre-registered, but the direct:to and direct:from fields in the received XDR message both contain the address testc...@edge.nist.gov.
 
-So, my understanding is that we must implement a workaround to change the sender address on the outgoing side. Is that correct? 
+     So, my understanding is that we must implement a workaround to change the sender address on the outgoing side. Is that correct?
+
     * A: Functionality is being added to make the direct from information configurable from the UI in the HISP XDR test cases.  This is not deployed yet on edge.nist.gov, but is being worked on and tested on our development/test server: <https://hit-dev.nist.gov:11081/ett/#/home>.
 ## XDM ##
 
