@@ -123,9 +123,7 @@ https://github.com/siteadmin/ett/releases
 * Q: We’re having an issue Receiving the Documents and saving to the EHR.  We have code to check for a document ID which has been sent in the past.  Is there a way we could set the unique document ID in the test so that we can import the files more easily?
 
     * A: The ETT uses a symbolic ID ("Document01") in the metadata to identify the attached document:   <rim:ExtrinsicObject id="Document01" mimeType="text/xml" objectType="urn:uuid:7edca82f-054d-47f2-a032-9b2a5b5186c1">
-It is incumbent upon the receiving registry in a provide and register transaction to turn the symbolic ID into a UUID of their choosing.  In IHE ITI, Volume 2b, see Section 3.42.4.1.3.7 UUIDs and Symbolic Ids:  "If a field is formatted as a symbolic Id in the Submission Request, the Document Registry shall replace it with newly generated, properly formatted UUIDs upon acceptance of the submission. If the same symbolic ID appears more than once in the Submission Request, it shall be replaced with the same generated UUID." 
-
-     The receiving system must be able to handle symbolic IDs in accordance with the base IHE specifications.
+It is incumbent upon the receiving registry in a provide and register transaction to turn the symbolic ID into a UUID of their choosing.  In IHE ITI, Volume 2b, see Section 3.42.4.1.3.7 UUIDs and Symbolic Ids:  "If a field is formatted as a symbolic Id in the Submission Request, the Document Registry shall replace it with newly generated, properly formatted UUIDs upon acceptance of the submission. If the same symbolic ID appears more than once in the Submission Request, it shall be replaced with the same generated UUID."  The receiving system must be able to handle symbolic IDs in accordance with the base IHE specifications.
 
 * Q: We’re getting an error message while trying to validate a C-CDA file- any suggestions?
 
