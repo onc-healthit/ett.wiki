@@ -49,11 +49,7 @@
 * Q: For XDR Test Case 7 why do we not enter a full endpoint?
     * A: Ordinarily, ETT tracks the incoming messages via the Direct Address block. However, in this case, the SUT is supposed to stop the communication before a message is sent because the certificate is bad. Since the message should not come through, we will not have access to the Direct Address.  Therefore the ETT asks for the IP  address and tracks through that.   Since this is happening at the socket level, the full path for an endpoint is not applicable.
 
-* Q: Where is the functionality in the ETT for testing the two requirements listed below referenced in the test procedure (https://www.healthit.gov/sites/default/files/170_315h2_Direct_Project_Edge_Protocol_and_XDRXDM_v1_2.pdf)?
-
-     170.315(h)(2)(i)(B) Send Using SOAP + XDR
-
-     170.315(h)(2)(i)(B) Receive Using SOAP + XDR
+* Q: Where is the functionality in the ETT for testing the two requirements listed below referenced in the test procedure (https://www.healthit.gov/sites/default/files/170_315h2_Direct_Project_Edge_Protocol_and_XDRXDM_v1_2.pdf)?  "170.315(h)(2)(i)(B) Send Using SOAP + XDR" & "170.315(h)(2)(i)(B) Receive Using SOAP + XDR"
 
     * A: That functionality is under "Edge Testing" from the ETT main menu, then the "XDR Test Cases" navbar link at the top of the page.
 
@@ -81,13 +77,7 @@
 
 * Q: How do we differentiate between a PRN medication and a Daily once frequency medication?
 
-    * A: Right now, the presence of a ‘precondition’ with appropriate nullFlavor is an indicator for PRN without a   precondition. If you have a precondition, that that is your precondition PRN – if this is a problem in your current live implementation, please come to HL7 SDWG (Thursday 10-12 PM ET - Agenda) – happy to discuss alternative approaches.
-
-     QD = daily
-
-     PRN = As needed
-
-     You can have ‘Daily with a specific precondition (e.g. Back pan)  or ‘Daily as-needed’
+    * A: Right now, the presence of a ‘precondition’ with appropriate nullFlavor is an indicator for PRN without a   precondition. If you have a precondition, that that is your precondition PRN – if this is a problem in your current live implementation, please come to HL7 SDWG (Thursday 10-12 PM ET - Agenda) – happy to discuss alternative approaches.  "   QD = daily" & "PRN = As needed"; You can have ‘Daily with a specific precondition (e.g. Back pan)  or ‘Daily as-needed’
  (aka QD PRN). If you want to present an example with precondition, we are happy to have
  you on the HL7 examples task force.
 
