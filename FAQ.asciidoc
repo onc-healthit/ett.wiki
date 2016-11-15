@@ -31,7 +31,7 @@
 
 * Q: In the Direct section of the ETT, sending a direct message to the system under test results in a validation result for the MDNs the SUT produces. I don't believe this case should be sending validation results at all since the testing is around the certificates rather than the MDNs. It looks like the MDNs are being validated as direct messages whether or not the MDN is wrapped. The ETT also seems to be fine with the MDNs in test cases 39, 40 and 41. Should we be receiving validation results for our MDNs in this case? 
 
-    * A: The Direct section of the tool always returns validation reports because it has no programmatic way of knowing what the endpoint is being used for. 
+    * A: The Direct section of the tool always returns validation reports because it has no programmatic way of knowing what the endpoint is being used for.
 
      If the test you are running doesn't need a validation report, the validation
  report can be ignored. 
