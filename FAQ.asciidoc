@@ -56,6 +56,11 @@
      So, my understanding is that we must implement a workaround to change the sender address on the outgoing side. Is that correct?
 
     * A: Functionality is being added to make the direct from information configurable from the UI in the HISP XDR test cases.  This is not deployed yet on edge.nist.gov, but is being worked on and tested on our development/test server: <https://hit-dev.nist.gov:11081/ett/#/home>.
+
+* Q: Unlike the other edge reliable messaging tests there is no place to configure the callback URL for the message dispositions.  Is the test expecting to find a HISP with the associated endpoint or is the intent to verify that the direct:addressBlock contains the X-DIRECT-FINAL-DESTINATION-DELIVERY element?
+
+    * A: XDR MT test 48 is testing only the SUT's ability to generate three messages with unique IDs.  The message dispositions are out-of-scope for this test.  Once the three unique message IDs are found (or found not to be unique) the test is complete.
+
 ## XDM ##
 
 * Q:
