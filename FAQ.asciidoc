@@ -19,6 +19,26 @@
       If you are using CCDA R2.1, the direct address will be generated when you select the document you
       are conforming to.  Use the widget to select the document and the direct to address will appear underneath it.
 
+* Q: What is the difference between these two validator sides?:
+
+     1. This one is for certification:
+     https://ttpedge.sitenv.org/ttp/#/validators
+
+     2. Another that some people have used:
+     https://sitenv.org/c-cda-validator
+
+    * A: The backend is the same; it’s simply a different UI.
+
+* Q: In the Direct section of the ETT, sending a direct message to the system under test results in a validation result for the MDNs the SUT produces. I don't believe this case should be sending validation results at all since the testing is around the certificates rather than the MDNs. It looks like the MDNs are being validated as direct messages whether or not the MDN is wrapped. The ETT also seems to be fine with the MDNs in test cases 39, 40 and 41. Should we be receiving validation results for our MDNs in this case? 
+
+    * A: The Direct section of the tool always returns validation reports because it has no programmatic way of knowing what the endpoint is being used for. 
+
+If the test you are running doesn't need a validation report, the validation report can be ignored. 
+
+The tool accepts wrapped or unwrapped because of backward compatibility with the previous round of certification where wrapped was optional. Information on whether the message was wrapped or unwrapped is contained in the validation report. 
+
+Those edge test cases won't produce separate validation reports.
+
 ## Direct Edge -- SMTP/POP/IMAP ##
 
 * Q: Placeholder for now
@@ -119,3 +139,10 @@ https://github.com/siteadmin/ett/releases
 
      The receiving system must be able to handle symbolic IDs in accordance with the base IHE specifications.
 
+* Q: We’re getting an error message while trying to validate a C-CDA file- any suggestions?
+
+    * A: All prescribable medication formulations are represented using either a "generic" or "brand-specific" concept. This includes RxNorm codes whose Term Type is SCD (semantic clinical drug), SBD (semantic brand drug), GPCK (generic pack), BPCK (brand pack), SCDG (semantic clinical drug group), SBDG (semantic brand drug group), SCDF (semantic clinical drug form), or SBDF (semantic brand drug form).  It does not include the PSN term type, hence the error.  If PSN needs to be included, it should be an ERRATA through HL7.
+
+* Q: For Negative Testing CCDS samples 2 and 3, there is a SNOMED code "27171005" which is being validated in the ETT Message Validator as a LOINC code and throwing an error. It appears that this is a valid SNOMED code in the results section of a procedure. Will the ETT Message Validator be updated to address this issue?
+
+    * A: Negative Testing which is being performed as part of the b1 capability is to ensure that the System Under Test (SUT) is more robust and is able to receive and parse C-CDA’s more effectively including the CCDS data elements. All of the CCDS vocabulary requirements that are enforced for normal b1 sample XML files are valid for negative testing also.
