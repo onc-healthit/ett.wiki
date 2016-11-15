@@ -47,11 +47,11 @@
 
     * A: Right now, the presence of a ‘precondition’ with appropriate nullFlavor is an indicator for PRN without a   precondition. If you have a precondition, that that is your precondition PRN – if this is a problem in your current live implementation, please come to HL7 SDWG (Thursday 10-12 PM ET - Agenda) – happy to discuss alternative approaches.
 
-QD = daily
+     QD = daily
 
-PRN = As needed
+     PRN = As needed
 
- You can have ‘Daily with a specific precondition (e.g. Back pan)  or ‘Daily as-needed’
+     You can have ‘Daily with a specific precondition (e.g. Back pan)  or ‘Daily as-needed’
  (aka QD PRN). If you want to present an example with precondition, we are happy to have
  you on the HL7 examples task force.
 
@@ -59,5 +59,5 @@ PRN = As needed
 
     * A: Systems were encountered that were treating medications that had start dates and end dates within the inpatient stay as historical medications. Because of this, they were not sending all the medications as part of the C-CDA document generated. One of the resolutions was to make sure all the medications had an end date after the inpatient stay so that the entire list can be included as part of the C-CDA document. Some of them start during the encounter and continue beyond the encounter. 
 
- The list of medications can be part of the Medications section or the 
+     The list of medications can be part of the Medications section or the 
 Discharge medications sections.
