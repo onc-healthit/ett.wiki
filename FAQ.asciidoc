@@ -51,7 +51,8 @@ QD = daily
 
 PRN = As needed
 
- You can have ‘Daily with a specific precondition (e.g. Back pan)  or ‘Daily as-needed’ (aka QD PRN). If you want to present an example with precondition, we are happy to have you on the HL7 examples task force.
+ You can have ‘Daily with a specific precondition (e.g. Back pan)  or ‘Daily as-needed’ (aka QD PRN). If you want to
+ present an example with precondition, we are happy to have you on the HL7 examples task force.
 
 * Q: The previous test data (v9) had medications that seemed to fall either within the admission (6/22/15-6/24/15) or to be discharge medications (beginning 6/24/15 with various end dates). The v10 test data changed the dates. Was there a rationale for this change? Are the medications that start during the admission but continue after it (for example, 6/22/15-6/30/15) intended to be prescriptions or inpatient orders?
 
