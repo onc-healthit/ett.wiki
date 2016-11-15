@@ -120,7 +120,7 @@ https://github.com/siteadmin/ett/releases
 
 * Q: Are there online tutorials to use for the Edge Testing Tool?
 
-    * A: Online tutorials:  http://edge.nist.gov:11080/video_demos.html
+    * A: Online tutorials:  https://ttpedge.sitenv.org/ttp/#/validators/documents
 
 * Q: We’re having an issue Receiving the Documents and saving to the EHR.  We have code to check for a document ID which has been sent in the past.  Is there a way we could set the unique document ID in the test so that we can import the files more easily?
 
