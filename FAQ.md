@@ -38,7 +38,7 @@
 ## Direct Edge -- SMTP/POP/IMAP ##
 
 * Q: Placeholder for now
-    * A: Placeholder for now
+    * A: Placeholder for now.
 
 ## Direct Edge -- XDR ##
 
