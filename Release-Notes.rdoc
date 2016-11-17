@@ -1,7 +1,5 @@
 ==Version 1.1.3#11/17/2016
 
-(In progress..)
-
 	*1. Final-Recipient field for MDNs returned by ETT now conform per RFC 3798 Section 3.2.4 to use message recipient (earlier it was pointing to the sender).
 
 	*2. The failure message tracking cases now pass only if X-Original-Message-ID can be correlated and do not fallback to In-Reply-To anymore
