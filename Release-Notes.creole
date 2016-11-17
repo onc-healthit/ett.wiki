@@ -12,7 +12,7 @@
 
                    - Labels changed to "XDM Validator" & "XDR Validator".
 
-	*5. FAQ page added (can also be accessed directly from here: https://github.com/siteadmin/ett/wiki/FAQ)
+	*5. FAQ page added [https://ttpedge.sitenv.org/ttp/#/edge/faq] (can also be accessed directly from here: https://github.com/siteadmin/ett/wiki/FAQ)
 
 
 ==Version 1.1.2#10/20/2016
