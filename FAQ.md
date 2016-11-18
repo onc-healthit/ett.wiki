@@ -5,7 +5,7 @@
 ## Direct ##
 
 * Q: Why am I not receiving a validation report?
-    * A: Please verify that you have registered your direct address with a corresponding contact address which is where the validation report will be delivered, see https://ttpedgetest.sitenv.org/ttp/#/direct/register.  If you have registered, please check the spam folder to see if the validation report has been held there.  Also, the local mailbox (the part before the '@' symbol) portion is case-sensitive;verify that the case in what was registered matches what is being sent over the wire.
+    * A: Please verify that you have registered your direct address with a corresponding contact address which is where the validation report will be delivered, see https://ttpedgetest.sitenv.org/ttp/#/direct/register.  If you have registered, please check the spam folder to see if the validation report has been held there.  Also, the local mailbox (the part before the '@' symbol) portion is case-sensitive;verify that the case in what was registered matches what is being sent.
 
 
 * Q: Why can't the ETT find my certificate via LDAP?
@@ -31,21 +31,21 @@
 
     * A: The Direct section of the tool always returns validation reports because it has no programmatic way of knowing what the endpoint is being used for.  If the test you are running doesn't need a validation report, the validation
  report can be ignored.  The tool accepts wrapped or unwrapped because of backward compatibility with
- the previous round of certification where wrapped was optional. Information on whether the message was wrapped or unwrapped is contained in the validation report.  Those edge test cases won't produce separate validation reports.
+ the previous round of certification where wrapped was optional. Information on whether the message was wrapped or unwrapped is contained in the validation report.  Edge test cases won't produce separate validation reports.
 
 ## Direct Edge -- SMTP/POP/IMAP ##
 
-* Q: Placeholder for now
-    * A: Placeholder for now.
+* Q: Placeholder for now, no current questions.
+    * A: ***
 
 ## Direct Edge -- XDR ##
 
 * Q: I have sent my XDR message to the endpoint and receive a Registry Response.  However, the ETT never moves past the Pending Refresh button no matter how many times I press it.  How do I move forward?
-    * A: Verify that your XDR message contains the Direct Address Block and that Block is completely filled out and matches what was entered into the Test Case UI.  The ETT uses the Direct Address block to route the messages, so if the values do not match, they will not be forwarded to the correct module within ETT.
+    * A: Verify that your XDR message contains the Direct Address Block and that Block is completely filled out, and matches what was entered into the Test Case UI.  The ETT uses the Direct Address block to route the messages; so if the values do not match, they will not be forwarded to the correct module within ETT.
 
 
 * Q: For XDR Test Case 7 why do we not enter a full endpoint?
-    * A: Ordinarily, ETT tracks the incoming messages via the Direct Address block. However, in this case, the SUT is supposed to stop the communication before a message is sent because the certificate is bad. Since the message should not come through, we will not have access to the Direct Address.  Therefore the ETT asks for the IP  address and tracks through that.   Since this is happening at the socket level, the full path for an endpoint is not applicable.
+    * A: The ETT tracks the incoming messages via the Direct Address block; however, in this case, the SUT is supposed to stop the communication before a message is sent because the certificate is bad. Since, the message should not come through, we will not have access to the Direct Address; therefore, the ETT asks for the IP  address and tracks the request through that.   Since, this is happening at the socket level, the full path for an endpoint is not applicable.
 
 * Q: Where is the functionality in the ETT for testing the two requirements listed below referenced in the test procedure (https://www.healthit.gov/sites/default/files/170_315h2_Direct_Project_Edge_Protocol_and_XDRXDM_v1_2.pdf)?  "170.315(h)(2)(i)(B) Send Using SOAP + XDR" & "170.315(h)(2)(i)(B) Receive Using SOAP + XDR"
 
