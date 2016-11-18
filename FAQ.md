@@ -50,8 +50,7 @@
 * Q: Where is the functionality in the ETT for testing the two requirements listed below referenced in the test procedure (https://www.healthit.gov/sites/default/files/170_315h2_Direct_Project_Edge_Protocol_and_XDRXDM_v1_2.pdf)?
   - "170.315(h)(2)(i)(B) Send Using SOAP + XDR"
   - "170.315(h)(2)(i)(B) Receive Using SOAP + XDR"
-
-    * A: That functionality is under "Edge Testing" from the ETT main menu, then the "XDR Test Cases" navbar link at the top of the page.
+     * A: That functionality is under "Edge Testing" from the ETT main menu, then the "XDR Test Cases" navbar link at the top of the page.
 
 * Q: In order to pass XDR Test Case 1, is it necessary to create XDR requests which include the selected document? Where can these samples be found? 
     * A: If you navigate to:
