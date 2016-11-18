@@ -5,19 +5,17 @@
 ## Direct ##
 
 * Q: Why am I not receiving a validation report?
-    * A: Please verify that you have registered your direct address with a corresponding contact address which is where the validation report will be delivered.  If you have registered, please check the spam folder to see if the validation report has been held there.  Also, the local mailbox (the part before the '@' symbol) portion is case-sensitive, so verify that the case in what was registered matches what is being sent over the wire.
+    * A: Please verify that you have registered your direct address with a corresponding contact address which is where the validation report will be delivered, see https://ttpedgetest.sitenv.org/ttp/#/direct/register.  If you have registered, please check the spam folder to see if the validation report has been held there.  Also, the local mailbox (the part before the '@' symbol) portion is case-sensitive;verify that the case in what was registered matches what is being sent over the wire.
 
 
 * Q: Why can't the ETT find my certificate via LDAP?
     * A: Please make sure that the LDAP server and port are accessible and not blocked by a firewall.  We have been told of issues with older library packages (such as ApacheDS) that were resolved when the library packages were upgraded.
 
-* Q: The proctor sheet states: “using the health module functionality, the user sends an encrypted and signed direct “wrapped” message payload to the ETT Direct to email address.”
-     Where is the ETT Direct to email address?
-   
+* Q: The proctor sheet states: “using the health module functionality, the user sends an encrypted and signed direct “wrapped” message payload to the ETT Direct to email address.”  Where is the ETT Direct to email address?
     * A: Use: https://ttpedge.sitenv.org/ttp/#/direct
-      If you are using CCDA R1.1, the direct address is in the left hand column. 
-      If you are using CCDA R2.1, the direct address will be generated when you select the document you
-      are conforming to.  Use the widget to select the document and the direct to address will appear underneath it.
+      - If you are using CCDA R1.1, the scope and direct addresses are in the lower section of the page. Clicking the widget on the right side, for the corresponding address, will copy it to your clipboard.
+      - If you are using CCDA R2.1, the direct address will be generated when you select the document you
+      are conforming to.  Use the button to select the document and the direct to address will appear underneath it.
 
 * Q: What is the difference between these two validator sides?:
 
