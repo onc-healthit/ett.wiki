@@ -50,6 +50,7 @@
 * Q: Where is the functionality in the ETT for testing the two requirements listed below referenced in the test procedure (https://www.healthit.gov/sites/default/files/170_315h2_Direct_Project_Edge_Protocol_and_XDRXDM_v1_2.pdf)?
   - "170.315(h)(2)(i)(B) Send Using SOAP + XDR"
   - "170.315(h)(2)(i)(B) Receive Using SOAP + XDR"
+
      * A: That functionality is under "Edge Testing" from the ETT main menu, then the "XDR Test Cases" navbar link at the top of the page.
 
 * Q: In order to pass XDR Test Case 1, is it necessary to create XDR requests which include the selected document? Where can these samples be found? 
@@ -58,7 +59,7 @@
 
 * Q: Specific tests require the SUT to receive an XDR message, translate it, then send back to the ETT via Direct. The sender address of the outgoing Direct message is supposed to match up with the address that we pre-registered, but the direct:to and direct:from fields in the received XDR message both contain the address testc...@edge.nist.gov.  So, my understanding is that we must implement a workaround to change the sender address on the outgoing side. Is that correct?
 
-    * A: Functionality is being added to make the direct from information configurable from the UI in the HISP XDR test cases.  This is not deployed yet, but is being worked on and tested on our development/test server.
+    * A: Functionality is being added to make the direct from information configurable from the UI in the HISP XDR test cases.  The tests were updated to include a "From" address entry box.
 
 * Q: Unlike the other edge reliable messaging tests there is no place to configure the callback URL for the message dispositions.  Is the test expecting to find a HISP with the associated endpoint or is the intent to verify that the direct:addressBlock contains the X-DIRECT-FINAL-DESTINATION-DELIVERY element?
 
@@ -72,7 +73,7 @@
 ## Other ##
 
 * Q: Is it safe to send Protected Health Information (PHI) to NIST tooling?
-    * A: No.  Never ever send Protected Health Information (PHI) to a NIST server.  If necessary, local copies of our tooling can be downloaded and installed.  DO NOT send live data to the tool on our website, there is no protection for PHI/PII.
+    * A: No.  Never send Protected Health Information (PHI) to the ETT server.  If necessary, local copies of our tooling can be downloaded and installed.  DO NOT send live data to the tool on our website, there is no protection for PHI/PII.
 
 * Q: How do we differentiate between a PRN medication and a Daily once frequency medication?
 
@@ -92,7 +93,7 @@ https://github.com/siteadmin/ett/releases
 
 * Q: Now that the ETT has transitioned to hosting by SITE what inbound IPs and Ports are utilized?
 
-    * A: The port configuration remain the same, and the information regarding the URLs/certificates/endpoints are in this ONC announcement below - https://groups.google.com/d/msg/edge-test-tool/MZBY5UPsOPE/1RJkv-n8AwAJ
+    * A: The port configurations remain the same, and the information regarding the URLs/certificates/endpoints are in this ONC announcement below - https://groups.google.com/d/msg/edge-test-tool/MZBY5UPsOPE/1RJkv-n8AwAJ
 
 
 * Q: Are there online tutorials to use for the Edge Testing Tool?
