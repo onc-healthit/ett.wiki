@@ -1,7 +1,5 @@
 # Frequently Asked Questions #
 
-[TOC]
-
 ## Direct ##
 
 * Q: Why am I not receiving a validation report?
