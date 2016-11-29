@@ -12,7 +12,7 @@ The current release schedule for usability improvements is as follows:
 * Release 1.1.3 November 17
 
 
-* Patch Update 1.1.3.1 November 28
+* Release 1.1.3.1 November 28
 
 
 * Release 1.2 December 19
