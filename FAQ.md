@@ -33,8 +33,22 @@
 
 ## Direct Edge -- SMTP/POP/IMAP ##
 
-* Q: Placeholder for now, no current questions.
-    * A: ***
+* Q: I entered my profile information, went to message tracking and followed the instructions for each of the test cases.  These test cases are failing: EDGE SMTP MT Test 18(a), EDGE SMTP MT Test 47(a), EDGE SMTP MT Test 45 and EDGE SMTP MT Test 46.  Can anyone outline the procedure of testing these?
+
+    * A: For EDGE SMTP MT Test 45 and EDGE SMTP MT Test 46 you need to have Disposition-Notification-Options header for the test case to pass. Try the test cases again with the required header.
+
+EDGE SMTP MT Test 18(a) and EDGE SMTP MT Test 47(a) is a SMTP-SMTP scenario.  The system under test (SUT) needs to authenticate with ETT using the credentials vendor1smtpsmtp@ttpds.sitenv.org / vendortesting123.   After authentication, a mail needs to be sent to the specified addresses(goodaddress-plain@ttpedge.sitenv.org and noaddressfailure9-plain@dnsops.ttpedge.sitenv.org) to generate the MDN. The MAIL FROM should be vendor1smtpsmtp@ttpds.sitenv.org.
+After the above step enter the SUT information (hostname, vendor email address, username, and address) in the profile window. 
+
+Executing the testcase will fetch the MDNs from vendor1smtpsmtp@ttpds.sitenv.org inbox and deliver to the SUT using the information provided in the profile window.
+
+For EDGE SMTP MT Test 18(a) and EDGE SMTP MT Test 47(a), you need to:
+1. Authenticate with using the credentials shown in more info
+2. Send email to dispatchedonly-plain@ttpedge.sitenv.org and noaddressfailure9-plain@dnsops.ttpedge.sitenv.org
+3. Wait for a few minutes to allow the MDNs to return.
+4. Enter you profile information and execute the case.
+5. Look for MDNs in your inbox.
+
 
 ## Direct Edge -- XDR ##
 
