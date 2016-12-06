@@ -153,5 +153,5 @@ It is incumbent upon the receiving registry in a provide and register transactio
     * A: The definition of an Edge system and Edge protocols are defined in Implementation Guide for Direct Edge Protocols Version 1.1 which is available here: 
 https://www.healthit.gov/sites/default/files/implementationguidefordirectedgeprotocolsv1_1.pdf.  
 
-Questions regarding the Certification Program should be addressed via email to: ONC.Certification@hhs.gov.  You will also discover information at this link: https://www.healthit.gov/policy-researchers-implementers/2015-edition-test-method
+   * Questions regarding the Certification Program should be addressed via email to: ONC.Certification@hhs.gov.  You will also discover information at this link: https://www.healthit.gov/policy-researchers-implementers/2015-edition-test-method
 
