@@ -33,8 +33,8 @@
 
 * Q: SMTP MT Test 1 (Message to Bad Address); I am responding with a DSN rather than an MDN. I am using SMTP for both sending and receiving.  I am not using IMAP or POP at this time. Is that acceptable?  If not, why not? 
 
-    * A: For these cases, ETT acts as the EDGE SMTP sender (and also the notification SMTP receiver) - and so, the ETT is set up to check for the MDNs in the failure15@ttpds.sitenv.org inbox.  
-
+    * A: For these cases, ETT acts as the EDGE SMTP sender (and also the notification SMTP receiver) - and so, the ETT is set up to check for the MDNs in the failure15@ttpds.sitenv.org inbox. The SMTP/SMTP cases are designed such that ETT as an Edge SMTP server sends through the HISP, and expects the HISP to deliver the mail to its inbox failure15@hisp-testing2.nist.gov.
+ 
 * Q: I'm not getting validation emails from the Direct Testing part of the ETT.
 
     * A: The address registered, needs to have a contact email address associated with it.  
