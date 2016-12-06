@@ -145,3 +145,13 @@ It is incumbent upon the receiving registry in a provide and register transactio
 
     * A: Negative Testing which is being performed as part of the b1 capability is to ensure that the System Under Test (SUT) is more robust and is able to receive and parse C-CDA’s more effectively including the CCDS data elements. All of the CCDS vocabulary requirements that are enforced for normal b1 sample XML files are valid for negative testing also.
 
+* Q: I tried to understand the certification criteria but got stuck with understanding 170.315(h)(1) & (h)(2).  I don't understand why h1, looks like h2 is covering h1. I have couple of questions: 
+     1. What is a edge system how to implement it? DO I HAVE TO for this MU3 Certification?
+     2. As of my knowledge, a HISP can be implemented by using Direct project JAVA RI, but I don't understand what an edge protocol is and how to implement?
+     3. All documents in the "Implementation Guide for Delivery Notification in Direct V 1.1" and the "Applicability Statement for Secure Health Transport V 1.2" are talking about HISP-SMTP, Edge-SMTP, and SOAP protocol what is the deference? 
+
+    * A: The definition of an Edge system and Edge protocols are defined in Implementation Guide for Direct Edge Protocols Version 1.1 which is available here: 
+https://www.healthit.gov/sites/default/files/implementationguidefordirectedgeprotocolsv1_1.pdf.  
+
+Questions regarding the Certification Program should be addressed via email to: ONC.Certification@hhs.gov.  You will also discover information at this link: https://www.healthit.gov/policy-researchers-implementers/2015-edition-test-method
+
