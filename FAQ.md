@@ -35,6 +35,9 @@
 
     * A: For these cases, ETT acts as the EDGE SMTP sender (and also the notification SMTP receiver) - and so, the ETT is set up to check for the MDNs in the failure15@ttpds.sitenv.org inbox.  
 
+* Q: I'm not getting validation emails from the Direct Testing part of the ETT.
+
+    * A: The address registered, needs to have a contact email address associated with it.  
 
 ## Direct Edge -- SMTP/POP/IMAP ##
 
