@@ -31,6 +31,11 @@
  report can be ignored.  The tool accepts wrapped or unwrapped because of backward compatibility with
  the previous round of certification where wrapped was optional. Information on whether the message was wrapped or unwrapped is contained in the validation report.  Edge test cases won't produce separate validation reports.
 
+* Q: SMTP MT Test 1 (Message to Bad Address); I am responding with a DSN rather than an MDN. I am using SMTP for both sending and receiving.  I am not using IMAP or POP at this time. Is that acceptable?  If not, why not? 
+
+    * A: For these cases, ETT acts as the EDGE SMTP sender (and also the notification SMTP receiver) - and so, the ETT is set up to check for the MDNs in the failure15@ttpds.sitenv.org inbox.  
+
+
 ## Direct Edge -- SMTP/POP/IMAP ##
 
 * Q: I entered my profile information, went to message tracking and followed the instructions for each of the testcases.   These test cases are failing: EDGE SMTP MT Test 18(a), EDGE SMTP MT Test 47(a), EDGE SMTP MT Test 45 and    EDGE SMTP MT Test 46.  Can anyone outline the procedure of testing these?
@@ -76,6 +81,10 @@ After the above step enter the SUT information (hostname, vendor email address, 
 * Q: Unlike the other edge reliable messaging tests there is no place to configure the callback URL for the message dispositions.  Is the test expecting to find a HISP with the associated endpoint or is the intent to verify that the direct:addressBlock contains the X-DIRECT-FINAL-DESTINATION-DELIVERY element?
 
     * A: XDR MT test 48 is testing only the SUT's ability to generate three messages with unique IDs.  The message dispositions are out-of-scope for this test.  Once the three unique message IDs are found (or found not to be unique) the test is complete.
+
+* Q: What are the differences between tests XDR MT Test 19 and XDR MT Test 48?
+
+    * A: You run MT 19 if you're implementing Message Tracking Using Processed MDN.  You run MT 48 if you're implementing Message Tracking Using "Implementation Guide for Delivery Notification".  
 
 ## XDM ##
 
