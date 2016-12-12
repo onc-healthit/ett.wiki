@@ -155,7 +155,7 @@ https://www.healthit.gov/sites/default/files/implementationguidefordirectedgepro
 
    * Questions regarding the Certification Program should be addressed via email to: ONC.Certification@hhs.gov.  You will also discover information at this link: https://www.healthit.gov/policy-researchers-implementers/2015-edition-test-method
 
- * Q: Attached is an Edge sample file with UNKNOWN for patient race and ethnicity. I have tried but could not find UNKNOWN any where in OMB/CDC race and ethnicity value set codes.  I have tried several ways, but it is giving data validation error. Plea guide from where i can find code for  UNKNOWN  race and ethnicity. Is there issue in sample file data ??
+* Q: Attached is an Edge sample file with UNKNOWN for patient race and ethnicity. I have tried but could not find UNKNOWN any where in OMB/CDC race and ethnicity value set codes.  I have tried several ways, but it is giving data validation error. Plea guide from where i can find code for  UNKNOWN  race and ethnicity. Is there issue in sample file data ??
 
 
-    * A:  Please refer to the C-CDA IG for the appropriate value sets and the codes for Unknown.
+   * A:  Please refer to the C-CDA IG for the appropriate value sets and the codes for Unknown.
