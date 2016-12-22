@@ -61,6 +61,14 @@ After the above step enter the SUT information (hostname, vendor email address, 
 4. Enter you profile information and execute the case.
 5. Look for MDNs in your inbox.
 
+* Q: We have not been able to successfully send SMTP Messages to wellformed14@ttpds.sitenv.org because we do not have a Trust Anchor and Public Certificate for this domain.
+
+We are having the same issue with noaddressfailure9-plain@dnsops.ttpedge.sitenv.org from Test 18.
+We have already loaded the certificates/trust anchor available here: https://ttpedge.sitenv.org/ttp/#/direct
+
+    * A: This is the self-signed server certificate that is used by the James server at ttpds.sitenv.org:25.
+Please add it to your trust store and let us know if this helps.
+Please note these test cases are Edge protocol plain SMTP-STARTTLS (and not Direct)
 
 
 ## Direct Edge -- XDR ##
