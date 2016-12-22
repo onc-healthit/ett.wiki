@@ -76,6 +76,19 @@ Please note these test cases are Edge protocol plain SMTP-STARTTLS (and not Dire
 * Q: I have sent my XDR message to the endpoint and receive a Registry Response.  However, the ETT never moves past the Pending Refresh button no matter how many times I press it.  How do I move forward?
     * A: Verify that your XDR message contains the Direct Address Block and that Block is completely filled out and matches what was entered into the Test Case UI.  The ETT uses the Direct Address block to route the messages; so if the values do not match, they will not be forwarded to the correct module within ETT.
 
+* Q: I used WCF to implement the XDR recipient web service. When testing XDR Test Case 4a and 4b, the process pipeline created CommunicationException and returned 400 server error to ETT before my codes get control. Here is the message from the ETT log:
+HTTP/1.1 400 Bad Request
+Cache-Control: private
+Server: Microsoft-IIS/7.5
+MIME-Version: 1.0
+X-AspNet-Version: 4.0.30319
+X-Powered-By: ASP.NET
+Date: Tue, 11 Oct 2016 16:01:14 GMT
+Content-Length: 0
+My question is, do we need to return a RegistryResponse with status urn:oasis:names:tc:ebxml-regrep:ResponseStatusType:Failure, or the 400 server error should be enough for this situation?
+
+    * A: Test case 4a and 4b are negative test cases in the sense that the incoming messages are malformed and must be treated appropriately.  The SUT needs to demonstrate that it has detected the abnormality and reacted appropriately (i.e. not accepting the message).  
+
 
 * Q: For XDR Test Case 7 why do we not enter a full endpoint?
     * A: The ETT tracks the incoming messages via the Direct Address block; however, in this case, the SUT is supposed to stop the communication before a message is sent because the certificate is bad. Since, the message should not come through, we will not have access to the Direct Address; therefore, the ETT asks for the IP  address and tracks the request through that.   Since, this is happening at the socket level, the full path for an endpoint is not applicable.
