@@ -89,6 +89,42 @@ My question is, do we need to return a RegistryResponse with status urn:oasis:na
 
     * A: Test case 4a and 4b are negative test cases in the sense that the incoming messages are malformed and must be treated appropriately.  The SUT needs to demonstrate that it has detected the abnormality and reacted appropriately (i.e. not accepting the message).  
 
+* Q: XDR MT Test 13:  I haven't figured out how to get ETT to show logs from asynchronous replies for the HISP XDR message tracking tests.
+The fields are: * Endpoint, * Direct From Address, and * Outgoing (ETT --> SUT) Direct From Address
+
+
+   * A: Notes: The specifications detail how an error should be reported back asynchronously, but do not specify when this method should be used. 
+Therefore, it is acceptable for a system to send back a registry response failure synchronously or a message delivery failure asynchronously.
+
+ETT Action: The ETT will send a message to the SUT where the final address is non-existent.
+
+SUT Action: The SUT will respond either synchronously or asynchronously. 
+  If it is synchronous, a registry response failure will be sent.  If it is asynchronously, a delivery failure message will be delivered.
+
+Proctor Action: The individuals operating the SUT will inform the Proctor how their system responds when a message is asked to be delivered to an address that is non-existent.  In the UI, the same logs screen will be used in either the sync or the async case.  Depending on whether the communication is sync or async, the Proctor will expect to see a registry response failure in the response tab of the logs (for
+sync) or a message delivery failure on the request tab of the logs (for async).
+
+Steps:
+
+1) Populate the fields. Endpoint parameter refers to the SUT’s listening 
+endpoint. Direct From Address refers to the Direct From that the SUT 
+will use if it is sending a response asynchronously.  Outgoing Direct 
+ From refers to the Direct From address that the ETT will use for its 
+initial outgoing XDR communication.
+
+2) Press Run button
+
+3) The XDR message is sent to the SUT.
+
+4) If you want to see the synchronous response, press logs or Pending 
+Refresh.  If you are following the asynchronous option, do not press 
+anything on the UI yet.  (Synchronous option is finished here.)
+
+5) The SUT now sends the asynchronous response.
+
+6) When the asynchronous response is complete, then press Pending 
+Refresh.  If the message has been found, this button will turn to 
+Awaiting Validation.  Pressing this will bring you to the asynchronous logs.
 
 * Q: For XDR Test Case 7 why do we not enter a full endpoint?
     * A: The ETT tracks the incoming messages via the Direct Address block; however, in this case, the SUT is supposed to stop the communication before a message is sent because the certificate is bad. Since, the message should not come through, we will not have access to the Direct Address; therefore, the ETT asks for the IP  address and tracks the request through that.   Since, this is happening at the socket level, the full path for an endpoint is not applicable.
