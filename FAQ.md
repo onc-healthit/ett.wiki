@@ -175,5 +175,8 @@ https://www.healthit.gov/sites/default/files/implementationguidefordirectedgepro
 
 * Q: Attached is an Edge sample file with UNKNOWN for patient race and ethnicity. I have tried but could not find UNKNOWN any where in OMB/CDC race and ethnicity value set codes.  I have tried several ways, but it is giving data validation error. Plea guide from where i can find code for  UNKNOWN  race and ethnicity. Is there issue in sample file data ??
 
-
    * A:  Please refer to the C-CDA IG for the appropriate value sets and the codes for Unknown.
+
+* Q: What is the process for configuring a SUT for Mutual TLS Authentication? I understand that the SUT can download the cert from the ETT for it to trust the tool. How does the ETT trust the SUT?
+
+   * A:  That same cert will need to be loaded into the SUT as well.  The same cert is used for both sides of the mutual TLS connection.
