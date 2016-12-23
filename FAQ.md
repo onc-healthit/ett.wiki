@@ -93,8 +93,7 @@ My question is, do we need to return a RegistryResponse with status urn:oasis:na
 The fields are: * Endpoint, * Direct From Address, and * Outgoing (ETT --> SUT) Direct From Address
 
 
-   * A: Notes: The specifications detail how an error should be reported back asynchronously, but do not specify when this method should be used. 
-Therefore, it is acceptable for a system to send back a registry response failure synchronously or a message delivery failure asynchronously.
+   * A: Notes: The specifications detail how an error should be reported back asynchronously, but do not specify when this method should be used; therefore, it is acceptable for a system to send back a registry response failure synchronously or a message delivery failure asynchronously.
 
 ETT Action: The ETT will send a message to the SUT where the final address is non-existent.
 
@@ -154,6 +153,31 @@ Awaiting Validation.  Pressing this will bring you to the asynchronous logs.
 * Q: What are the differences between tests XDR MT Test 19 and XDR MT Test 48?
 
     * A: You run MT 19 if you're implementing Message Tracking Using Processed MDN.  You run MT 48 if you're implementing Message Tracking Using "Implementation Guide for Delivery Notification".  
+
+ * Q: We have downloaded the keystore from the above site and configured our tomcat server to use it for secure connection; however, no secure connection can be established.  We performed the tests this afternoon, around 1:30pm Central. Our endpoints are as follows:
+
+Non-secure: http://ych-qa-mu3.test.yourcareuniverse.net:9280/connex-ett/xdsb/pushDocumentSet
+
+Secure: https://ych-qa-mu3.test.yourcareuniverse.net:9283/connex-ett/xdsb/pushDocumentSet
+
+Please advise us of how to resolve this issue.
+
+    * A: We found the logs for this test case :
+
+ INFO 3888 --- [io-12080-exec-1] g.n.h.ttt.xdr.api.TLSClientImpl          : Sending a request to the server using socket:
+   Socket class: class sun.security.ssl.SSLSocketImpl
+   Remote address = ych-qa-mu3.test.yourcareuniverse.net/52.73.115.17
+   Remote port = 9283
+   Local socket address = /172.31.38.171:36196
+   Local address = /172.31.38.171
+   Local port = 36196
+   Need client authentication = false
+   Cipher suite = SSL_NULL_WITH_NULL_NULL
+   Protocol = NONE
+javax.net.ssl.SSLException: Connection has been shutdown: javax.net.ssl.SSLHands
+hakeException: Received fatal alert: bad_certificate
+
+It looks like you are using a bad certificate. Please re-download the certificate and re-install it.
 
 ## XDM ##
 
