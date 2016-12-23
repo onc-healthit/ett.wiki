@@ -129,6 +129,10 @@ Awaiting Validation.  Pressing this will bring you to the asynchronous logs.
 * Q: For XDR Test Case 7 why do we not enter a full endpoint?
     * A: The ETT tracks the incoming messages via the Direct Address block; however, in this case, the SUT is supposed to stop the communication before a message is sent because the certificate is bad. Since, the message should not come through, we will not have access to the Direct Address; therefore, the ETT asks for the IP  address and tracks the request through that.   Since, this is happening at the socket level, the full path for an endpoint is not applicable.
 
+ * Q: Does anyone know whether it's required to use HTTPS for the sending tests other than 6 &7?
+
+     * A: HTTPS is required for XDR 6 and 7; however, other XDR tests can be demonstrated using HTTP or HTTPS.
+
 * Q: Where is the functionality in the ETT for testing the two requirements listed below referenced in the test procedure (https://www.healthit.gov/sites/default/files/170_315h2_Direct_Project_Edge_Protocol_and_XDRXDM_v1_2.pdf)?
   - "170.315(h)(2)(i)(B) Send Using SOAP + XDR"
   - "170.315(h)(2)(i)(B) Receive Using SOAP + XDR"
