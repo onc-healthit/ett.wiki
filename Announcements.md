@@ -5,7 +5,7 @@ The current release schedule for usability improvements is as follows:
  * Release 1.2.1 Test by Criteria (h)(1) January 19, 2017
    
  
- * Release 1.2.2 Test by Criteria (h)(1) February 16, 2017
+ * Release 1.2.2 - Test by Criteria (h)(1) February 16, 2017
  
  
  * Release 1.2.3 Test by Criteria (h)(2) March 16, 2017
