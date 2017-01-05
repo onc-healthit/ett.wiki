@@ -14,7 +14,7 @@ The current release schedule for usability improvements is as follows:
  * Release 1.2.4 - Test by Criteria (b)(1):  April 20, 2017
  
 
- * Release 2.0 - Style Sheets: May 22, 2017
+ * Release 2.0 - Style Sheets - TechLab Look: May 22, 2017
 
 
 C-CDA Validator updates will be provided on the last Monday of each month. 
