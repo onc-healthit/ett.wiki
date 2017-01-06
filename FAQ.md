@@ -70,6 +70,14 @@ We have already loaded the certificates/trust anchor available here: https://ttp
 Please add it to your trust store and let us know if this helps.
 Please note these test cases are Edge protocol plain SMTP-STARTTLS (and not Direct)
 
+ * Q:  Where is the certificate for the Apache James server?
+
+
+    * A: The certificate for Apache James can be found here:  https://github.com/siteadmin/ett/blob/resources/certificates/common/james/ttpds.sitenv.org.james-tls.cert
+
+    * Follow-up:   We configured the direct account in Thunderbird and the account which was shown in “More info.”  In the direct account settings, choose “default out-going” mail server to direct as ttpds.sitenv.org; which is the SMTP server to the email vendoraccount@ttpds.sitenv.org.  
+Using these settings, the SUT can email to wellformed14@ttpds.sitenv.org via a direct email server, emails are relayed and processing through ttps.sitenv.org. 
+I am able to pass with this approach.  The James Certificate is used to encrypt the communication with SMTP/POP/IMAP protocols.
 
 ## Direct Edge -- XDR ##
 
