@@ -72,9 +72,8 @@ We have already loaded the certificates/trust anchor available here: https://ttp
 
  * Q:  Where is the certificate for the Apache James server?
 
-    * A: The certificate for Apache James can be found here:  https://github.com/siteadmin/ett/blob/resources/certificates/common/james/ttpds.sitenv.org.james-tls.cert
-
-
+    * A: The certificate for Apache James can be found here:  https://github.com/siteadmin/ett/blob/resources/certificates/common/james
+/ttpds.sitenv.org.james-tls.cert
 
     * Follow-up:   We configured the direct account in Thunderbird and the account which was shown in
  “More info.”  In the direct account settings, choose “default out-going” mail server to direct as
