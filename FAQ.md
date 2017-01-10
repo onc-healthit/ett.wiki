@@ -203,6 +203,10 @@ It is incumbent upon the receiving registry in a provide and register transactio
 
 The receiving system must be able to handle symbolic IDs in accordance with the base IHE specifications.
 
+ * Q:  What are the differences between tests XDR MT Test 19 and XDR MT Test 48.
+
+  * A: XDR MT Test 19 is for Message Tracking Using Processed MDN.  XDR MT Test 48 is for Message Tracking Using "Implementation Guide for Delivery Notification". 
+
 ## XDM ##
 
 * Q: Placeholder for now, no current questions.
