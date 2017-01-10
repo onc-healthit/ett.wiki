@@ -66,7 +66,9 @@ After the above step enter the SUT information (hostname, vendor email address, 
 We are having the same issue with noaddressfailure9-plain@dnsops.ttpedge.sitenv.org from Test 18.
 We have already loaded the certificates/trust anchor available here: https://ttpedge.sitenv.org/ttp/#/direct
 
-  * A: This is the self-signed server certificate that is used by the James server at ttpds.sitenv.org:25.  Please add it to your trust store and let us know if this helps. Please note these test cases are Edge protocol plain SMTP-STARTTLS (not Direct)
+  * A: This is the self-signed server certificate that is used by the James server
+ at ttpds.sitenv.org:25.  Please add it to your trust store and let us know if this helps. Please
+ note these test cases are Edge protocol plain SMTP-STARTTLS (not Direct)
 
  * Q:  Where is the certificate for the Apache James server?
 
