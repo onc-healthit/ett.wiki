@@ -268,6 +268,14 @@ For XDR MT TEST 38, you are right - ETT acts as a sending Edge by requesting the
 
   * A: SUT is copying the notification from ETT received through Direct SMTP back to ETT - but now using XDR (Edge).
 
+ * Q: Where is the XDR SAML validation in the ETT?
+
+  * A: It is available in the XDR Validator in the Message Validators section:
+
+  https://ttpedge.sitenv.org/ttp/#/validators/xdr
+
+  The receive part validates the incoming SAML and the send part has the ability to include the headers in the outgoing message.
+
 
 ## XDM ##
   * Q: Place holder...
