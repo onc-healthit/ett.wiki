@@ -207,6 +207,10 @@ The receiving system must be able to handle symbolic IDs in accordance with the 
 
   * A: XDR MT Test 19 is for Message Tracking Using Processed MDN.  XDR MT Test 48 is for Message Tracking Using "Implementation Guide for Delivery Notification". 
 
+ * Q: ETT is not succeeding for us on XDR Test 8, though we seem to be able to perform mutual SSL with the provided client certificate using OpenSSL. XDR Test 8 is not giving us much information about why it is failing.  I suspect ETT is not trusting our server certificate. We have had issues before with certain systems not including GoDaddy's intermediate certificate authority, resulting in an incomplete certificate chain. 
+
+  * A: The certificate provided for the XDR transactions needs to be used in both sides of the mutual TLS connection (it's loaded into our keystore and your keystore or equivalent).  We don't look for your server certificate, the toolkit is already loaded with the provided, self-signed cert.
+
 ## XDM ##
 
 * Q: Placeholder for now, no current questions.
