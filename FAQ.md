@@ -215,25 +215,25 @@ The receiving system must be able to handle symbolic IDs in accordance with the 
 
   * A:  The X-DIRECT-FINAL-DESTINATION-DELIVERY header is what is checked for this test case.
 
-The “DIRECT To:” is the direct address is what is responded to and is registered/mapped in the Direct portion of the ETT.
+  The “DIRECT To:” is the direct address that is responded to and is registered/mapped in the Direct portion of the ETT.
 
-The "Outgoing (ETT --> SUT) Direct From Address" refers to the value that we place in the <direct:from> element in all outgoing messages from ETT to the SUT.   This may be optional for your system.
+    The "Outgoing (ETT --> SUT) Direct From Address" refers to the value that we place in the <direct:from> element in   all outgoing messages from ETT to the SUT.   This may be optional for your system.
 
 
  * Q: Is there a sample you can provided for XDR MT TEST 30 so show what the header should look like? 
 
   * A: The soap body could itself be inspected from the "Log" section of the test by clicking the "Waiting for Validation" or "Logs" button after running the test.. Please let us know if this is not what you are looking for.
 
-Of particular interest is this part
+  Of particular interest is this part
 
-<direct:X-DIRECT-FINAL-DESTINATION-DELIVERY>true</direct:X-DIRECT-FINAL-DESTINATION-DELIVERY>
+  <direct:X-DIRECT-FINAL-DESTINATION-DELIVERY>true</direct:X-DIRECT-FINAL-DESTINATION-DELIVERY>
 
 
   * Follow-up: In the 30 and 31, the proctor needs to verify that the headers are being processed and "accept" / "reject" based on the demonstration.
 
-For 32 and above, the "Logs" button can be used to see the synchronous/asynchronous delivery notification produced by the System Under Test (SUT), however, the process of accept/reject still remains the same - a verification by the proctor as per IG for Delivery Notification 1.5.2.1.1.
+  For 32 and above, the "Logs" button can be used to see the synchronous/asynchronous delivery notification produced by the System Under Test (SUT), however, the process of accept/reject still remains the same - a verification by the proctor as per IG for Delivery Notification 1.5.2.1.1.
 
- "The proctor will read the logs for the synchronous communication or the asynchronous communication for an appropriate response. This test is part of the Implementation Guide for Delivery Notification test suite"
+  "The proctor will read the logs for the synchronous communication or the asynchronous communication for an appropriate response. This test is part of the Implementation Guide for Delivery Notification test suite"
 
 
  * Q: Please confirm my understanding. The ETT for XDR MT TEST 30 sends a a VALID delivery notifications request to the system under test in the following format.  The system under test then sends a Direct message based on the VALID delivery notifications request. If I am correct then is the format above that you sent me the complete VALID delivery notifications request? We are trying to give vendors a sample of what the VALID delivery notifications request looks like.
