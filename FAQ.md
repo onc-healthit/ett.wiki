@@ -267,8 +267,10 @@ For XDR MT TEST 38, you are right - ETT acts as a sending Edge by requesting the
 "For XDR MT TEST 38, you are right - ETT acts as a sending Edge by requesting the Delivery Notification through the header. And SUT is expected to receive this valid notification and send it back to the ETT (acting as the Edge XDR)"
 
   * A: SUT is copying the notification from ETT received through Direct SMTP back to ETT - but now using XDR (Edge).
-## XDM ##
 
+
+## XDM ##
+  * Q: Place holder...
 
 ## Other ##
 
