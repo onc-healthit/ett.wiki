@@ -348,3 +348,10 @@ https://www.healthit.gov/sites/default/files/implementationguidefordirectedgepro
  * Q:  From what I understood from the documentation, for successful execution of the test procedures for 170.315(h)(1),  the direct mail server does not require STARTTLS. Can your ensure that my understanding is correct?
 
   * A:  Yes, the Direct transport does not make use of STARTTLS; while, the mail-based Edge protocols do use STARTTLS.
+
+ * Q:  Where can ATLs download the latest release of the ETT for local installation? Today (September 28th) the NIST hosted tool (https://ttpedge.sitenv.org/ttp/#/home) and the release notes (https://ttpedge.sitenv.org/ttp/#/edge/releaseNotes) report the current version is 1.1.0.
+
+The latest version of the JAR file found at the Bit Bucket downloads link is ett.1.0.19.jar (https://bitbucket.org/jperugini/ett/downloads?tab=downloads), which has a release date of June 24th, 3 months prior to the date of the current release.
+
+  * A:  The current release packages are available here: 
+https://github.com/siteadmin/ett/releases
