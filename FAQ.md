@@ -344,3 +344,7 @@ https://www.healthit.gov/sites/default/files/implementationguidefordirectedgepro
  * Q:  Does ETT has added the following accredited trust bundle into the testing system?
 
    * A:  The public certificate and trust anchors used by TTP/ETT are available here: <https://ttpedge.sitenv.org/ttp/#/direct>
+
+ * Q:  From what I understood from the documentation, for successful execution of the test procedures for 170.315(h)(1),  the direct mail server does not require STARTTLS. Can your ensure that my understanding is correct?
+
+  * A:  Yes, the Direct transport does not make use of STARTTLS; while, the mail-based Edge protocols do use STARTTLS.
