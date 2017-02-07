@@ -84,6 +84,23 @@ The James Certificate is used to encrypt the communication with SMTP/POP/IMAP pr
 
 ## Direct Edge -- XDR ##
 
+* Q: To deliver disposition statuses asynchronously for XDR transmissions, is it expected that first a ResponseStatusType:Success is included by default in the synchronous reply or should it be omitted entirely?
+  * A: Based on the underlying XDR work-flow,  ResponseStatusType of Success would be expected to be sent back. 
+
+* Q: To which endpoint should XDR MDN’s be sent?
+  * A: The endpoint for each test case should be listed in the UI for each individual test case. 
+
+* Q: What is a sample xml for an XDR MDN that includes both envelope and body?
+  * A: An example of the overall XDR package is available here: 
+http://wiki.ihe.net/index.php/XDS.b_Implementation#Example_Provide_and_Register_Document_Set-b_transaction 
+Instead of sending a document as they have in the example,  the message disposition would be sent as defined in section 1.5.2.1.1 of this document (which includes an example): 
+https://www.healthit.gov/sites/default/files/implementationguidefordirectedgeprotocolsv1_1.pdf 
+
+* Q: When testing XDR sending, the user must click “RUN” on the tool (to generate the endpoint) and then send a message.   When testing SMTP sending, it’s the opposite. The user must send the message and then click “RUN.”   This inconsistency makes use of the tool more challenging. 
+  * A: This difference in the workflows is an artifact of the underlying technologies and unfortunately not something that would be easy to change on our UI.   For XDR, the endpoints must be established ahead of time or else the systems wouldn't know where to send messages.  The Direct From address must be known so that the message can be properly routed within the ETT to the correct test instance while the test case is running.  The ETT and Toolkit are an active part of this communication.  The ETT must be primed BEFORE the communication takes place. 
+For SMTP, the ETT only becomes involved after the mail has been sent and is sitting in a mailbox.  The SMTP communication/commands must be completed before ETT can check, or else there is nothing for ETT to find.  The ETT can only step in AFTER the SMTP communication akes place. 
+The underlying protocols themselves have different workflows. 
+
 * Q: I have sent my XDR message to the endpoint and receive a Registry Response.  However, the ETT never moves past the Pending Refresh button no matter how many times I press it.  How do I move forward?
     * A: Verify that your XDR message contains the Direct Address Block and that Block is completely filled out and matches what was entered into the Test Case UI.  The ETT uses the Direct Address block to route the messages; so if the values do not match, they will not be forwarded to the correct module within ETT.
 
