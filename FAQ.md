@@ -100,11 +100,13 @@ My question is, do we need to return a RegistryResponse with status urn:oasis:na
 
     * A: Test case 4a and 4b are negative test cases in the sense that the incoming messages are malformed and must be treated appropriately.  The SUT needs to demonstrate that it has detected the abnormality and reacted appropriately (i.e. not accepting the message).  
 
-* Q: XDR MT Test 13:  I haven't figured out how to get ETT to show logs from asynchronous replies for the HISP XDR message tracking tests.
+
+* Q: I haven't figured out how to get ETT to show logs from asynchronous replies for the HISP XDR message tracking tests.
 The fields are: * Endpoint, * Direct From Address, and * Outgoing (ETT --> SUT) Direct From Address
 
 
-   * A: Notes: The specifications detail how an error should be reported back asynchronously, but do not specify when this method should be used; therefore, it is acceptable for a system to send back a registry response failure synchronously or a message delivery failure asynchronously.
+   * A: Test Case: XDR MT Test 13 
+Notes: The specifications detail how an error should be reported back asynchronously, but do not specify when this method should be used; therefore, it is acceptable for a system to send back a registry response failure synchronously or a message delivery failure asynchronously.
 
 ETT Action: The ETT will send a message to the SUT where the final address is non-existent.
 
