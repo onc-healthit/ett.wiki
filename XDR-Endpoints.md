@@ -1,7 +1,8 @@
 The XDR MT Tests use these endpoints for destination:
 
 ```
-MT 14: testcase14mu2@ttpedge.sitenv.org
+MT 13: badaddress@gfail.com
+MT 14: Provider1@direct2.sitenv.org
 MT 15: failure15@ttpds.sitenv.org
 MT 16: nomdn8@ttpedge.sitenv.org
 MT 32: badaddress@gfail.com
