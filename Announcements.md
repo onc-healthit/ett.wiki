@@ -2,10 +2,10 @@ ONC's Transport Testing Platform provides transport and content validation for t
 
 The current release schedule for usability improvements is as follows:   
   
- * Release 1.2.3 - Test by Criteria (h)(2) Part 2:  March 16, 2017
+ * Release 1.2.3 - Test by Criteria (b)(1) Part 1:  March 16, 2017
  
  
- * Release 1.2.4 - Test by Criteria (b)(1):  April 20, 2017
+ * Release 1.2.4 - Test by Criteria (b)(1) Part 1:  April 20, 2017
  
 
  * Release 2.0 - Style Sheets - TechLab Look: May 22, 2017
