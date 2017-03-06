@@ -84,6 +84,16 @@ The James Certificate is used to encrypt the communication with SMTP/POP/IMAP pr
 
 ## Direct Edge -- XDR ##
 
+* Q: Can you confirm that XDR MT Test 50a and XDR MT Test 50b require us to send 1 message with multiple intended recipients?  We assume this is the approach vs. 1 message with 1 intended recipient to differentiate it from test XDR MT Test 20a and XDR MT Test 20b (positive and negative MDNs).  These tests, XDR MT Test 20a and XDR MT Test 20b, appear to be redundant with regard to tests XDR MT Test 50a and XDR MT Test 50b.
+
+ * A: The tests, XDR MT 50a and XDR MT Test 50b weren’t designed for multiple recipients, each test requires an individual endpoint for testing.  The intention of the XDR MT Test 50 a and XDR MT Test 50 b are to demonstrate the rigor of the SUT by sending to several recipients.  The Test Procedure directs the SUT to send to one recipient using tests XDR MT Test 20 a and XDR MT Test 20 b, then to multiple recipients using XDR MT Test 50 a and XDR MT Test 50b. 
+ 
+Note: The test script does not direct the SUT to test sending to several recipients at the same time; understanding the confusion, it is asking the SUT to send to multiple valid recipients. 
+
+1.	Delivery Notification: The user sends XDR messages to multiple valid recipients (XDR MT Test 50a). 
+2.	Delivery Notification: The user sends XDR messages to multiple invalid recipients (XDR MT Test 50b). 
+
+
 * Q: To deliver disposition statuses asynchronously for XDR transmissions, is it expected that first a ResponseStatusType:Success is included by default in the synchronous reply or should it be omitted entirely?
   * A: Based on the underlying XDR work-flow,  ResponseStatusType of Success would be expected to be sent back. 
 
