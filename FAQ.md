@@ -84,6 +84,25 @@ The James Certificate is used to encrypt the communication with SMTP/POP/IMAP pr
 
 ## Direct Edge -- XDR ##
 
+* Q: What are the XDR Endpoints?
+
+ * A: The endpoints can be found at: https://github.com/siteadmin/ett/wiki/XDR-Endpoints
+
+The XDR MT Tests use these endpoints for destination:
+MT 13: badaddress@gfail.com
+MT 14: Provider1@direct2.sitenv.org
+MT 15: failure15@ttpds.sitenv.org
+MT 16: nomdn8@ttpedge.sitenv.org
+MT 32: badaddress@gfail.com
+MT 33: Provider1@direct2.sitenv.org
+MT 34: failure15@ttpds.sitenv.org
+MT 35: nomdn8@ttpedge.sitenv.org
+MT 36: processedonly@ttpedge.sitenv.org
+MT 37: processedonly@ttpedge.sitenv.org
+MT 38: processeddispatched6@ttpedge.sitenv.org
+MT 43: processedtimeoutfailure@ttpedge.sitenv.org
+MT 44: processedfailure@ttpedge.sitenv.org
+
 * Q: Can you confirm that XDR MT Test 50a and XDR MT Test 50b require us to send 1 message with multiple intended recipients?  We assume this is the approach vs. 1 message with 1 intended recipient to differentiate it from test XDR MT Test 20a and XDR MT Test 20b (positive and negative MDNs).  These tests, XDR MT Test 20a and XDR MT Test 20b, appear to be redundant with regard to tests XDR MT Test 50a and XDR MT Test 50b.
 
  * A: The tests, XDR MT 50a and XDR MT Test 50b weren’t designed for multiple recipients, each test requires an individual endpoint for testing.  The intention of the XDR MT Test 50 a and XDR MT Test 50 b are to demonstrate the rigor of the SUT by sending to several recipients.  The Test Procedure directs the SUT to send to one recipient using tests XDR MT Test 20 a and XDR MT Test 20 b, then to multiple recipients using XDR MT Test 50 a and XDR MT Test 50b. 
