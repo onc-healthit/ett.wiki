@@ -14,7 +14,4 @@ The current release schedule for usability improvements is as follows:
  * Release 2.0.1 - Clean-up UI: June 15, 2017
 
 
-C-CDA Validator updates will be provided on the last Monday of each month 
-
-
-C-CDA Validator updates will be provided on the last Monday of each month. 
+C-CDA Validator updates will be provided on the last Monday of each month.
