@@ -57,11 +57,11 @@ After the above step enter the SUT information (hostname, vendor email address, 
  For EDGE SMTP MT Test 18(a) and EDGE SMTP MT Test 47(a), you need to:
 1. Enter your account information in the 'Profile Panel' on the test page.
 2. Review the account in the 'More Info' page.
-3. Connect to the account, authenticating with using the credentials shown in more info.
-4. Send email to dispatchedonly-plain@ttpedge.sitenv.org and noaddressfailure9-plain@dnsops.ttpedge.sitenv.org from the vendor1smtpsmtp@ttpds.sitenv.org account.
+3. Connect to the vendor1smtpsmtp@ttpds.sitenv.org account, authenticating with using the credentials shown in more info.
+4. Send an email to dispatchedonly-plain@ttpedge.sitenv.org and noaddressfailure9-plain@dnsops.ttpedge.sitenv.org from the vendor1smtpsmtp@ttpds.sitenv.org account.
 5. Wait for a few minutes to allow the MDNs to return.
-6. Execute the case.
-7. Look for MDNs in your inbox.
+6. Execute the test (RUN), then 'Awaiting Validation', there should be a success notification and the forwarding message.
+7. Look for negative MDNs in your inbox.
 
 * Q: We have not been able to successfully send SMTP Messages to wellformed14@ttpds.sitenv.org because we do not have a Trust Anchor and Public Certificate for this domain.
 
