@@ -328,7 +328,11 @@ For XDR MT TEST 38, you are right - ETT acts as a sending Edge by requesting the
 
 
 ## XDM ##
-  * Q: Place holder...
+
+* Q. My XDM is not being validated because the tooling says it cannot find the metadata, or cannot open the zip, or is not moving forward in the validation steps.
+
+    * A. Check that the IHE_XDM and SUBSET01 directories have been explicitly created. When the ZIP file is viewed, there should be a specific entry for each directory listing.
+
 
 ## Other ##
 
