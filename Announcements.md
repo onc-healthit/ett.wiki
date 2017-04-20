@@ -2,8 +2,6 @@ ONC's Transport Testing Platform provides transport and content validation for t
 
 The current release schedule for usability improvements is as follows:   
 
-* Release 1.2.4 - Transitions of Care Update- Prototype: April 20, 2017
-
 * Release 1.2.4.1 - C-CDA Validator Update: April 24th, 2017
 
 * Release 1.2.5 - Operating System Updates and AMI Transition: May 22nd, 2017
