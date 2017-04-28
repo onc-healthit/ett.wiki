@@ -2,7 +2,7 @@ ONC's Transport Testing Platform provides transport and content validation for t
 
 The current release schedule for usability improvements is as follows:   
 
-* Release 1.2.4.2 - Restore XDR Test endpoints: April 28th
+* Release 1.2.4.2 - Restore XDR Test Endpoints: April 28th
 
 * Release 1.2.5 - Operating System Updates and AMI Transition: May 19th, 2017
 
