@@ -4,7 +4,7 @@ The current release schedule for usability improvements is as follows:
 
 * Release 1.2.5 - Operating System Updates and AMI Transition: May 18th, 2017
 
-* Release 1.2.5.1 - Validator Updates: May 30st, 2017
+* Release 1.2.5.1 - Validator Updates: May 30th, 2017
 
 * Release 1.2.6 - Style Sheets, TechLab Prototype:  June 15th, 2017
 
