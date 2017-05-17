@@ -47,6 +47,117 @@ Download the most recent version of xdstools?.war from the following link:
 
 ## James server installation steps
 
+Unzip james-server-app-3.0.0-beta5-20141114.003126-724-app.tar.gz in the  (tar xvf  james-server-app-3.0.0-beta5-20141114.003126-724-app.tar.gz)  directory /opt - this command should create a directory /opt/james-server-app-3.0.0-beta5-SNAPSHOT under which James is unzipped - we will refer this directory as [james-dir].
+
+           `tar zxv installs/james-server-app-3.0.0-beta5-20141114.003126-724-app.tar.gz`
+
+Java 8 installation may be required.
+
+On a 64-bit system there is a bug that prevents the server from starting. Use this workaround.
+```
+cd [james-dir]/bin
+mv wrapper-linux-x86-32  wrapper-linux-x86-32.bak
+cp wrapper-linux-x86-64 wrapper-linux-x86-32
+```
+        
+In conf directory, rename "smtpserver-template.xml" to "smtpserver.xml"
+```
+cp smtpserver-template.xml smtpserver.xml
+cp imapserver-template.xml imapserver.xml
+cp popserver-template.xml popserver.xml
+```
+
+Add `<handler class="gov.nist.healthcare.ttt.jamesext.RequireTLSAuthCmdHander"/>`
+to the <handlerchain> block in the smtpserver.xml.
+```
+vi smtpserver.conf
+(<handler class="gov.nist.healthcare.ttt.jamesext.RequireTLSAuthCmdHander"/> )
+Also uncomment this line:  <authRequired>true</authRequired>
+Comment this line:    <!--authorizedAddresses>127.0.0.0/8</authorizedAddresses-->
+Upload file from Repository (ttt-jamesext-0.0.1.SNAPSHOT.jar)
+Move ttt-jamesext-0.0.1.SNAPSHOT.jar to [james-dir]/conf/lib directory.
+```
+
+In log4j.properties file (in conf director), set "log4j.logger.james.smtpserver=DEBUG, SMTPSERVER" (DEBUG, not INFO)
+        [james-dir]/conf
+./james start (as root) (cd [james-dir]/bin)
+
+For STARTTLS:
+Step 1: Upload the keystore file from the repository to [james-dir]/conf
+
+Step 2: Set the startTLS to be true in the smtpserver section and add the keystore path
+```
+        Cd [james-dir]/conf
+        Vi smtpserver.xml
+```
+
+        Change these two lines (fill in the right password for the keystore):
+```
+        <tls socketTLS="false" startTLS="true">
+        <secret>password-goes-here</secret>
+```
+
+also edit the imapserver.xml and pop3server.xml  to edit starttls to ‘true” and set the password. Since we uploaded the keystore to the default place, path remains the same.
+```
+        Cd [james-dir]/conf
+        
+        Vi imapserver.xml
+        <tls socketTLS="false" startTLS="true">
+        Change password for keystore
+<secret><password></secret>
+```
+[Optional step for preventing relay] mailetcontainer.xml: `<mailet match="RecipientIsRegex=(?i)^((?!sitenv.gov).)*$" class="ToProcessor">`
+Do the same STARTTLS keystore for imapserver.xml and popserver.xml
+
+Adding domain name and users:
+```
+cd [james-dir]/bin
+james-cli.sh -h localhost -p 9999 adddomain domainname (ttpdsdev.sitenv.org in this case)
+james-cli.sh -h localhost -p 9999 adduser user@domainname password  (password: smtptesting123)
+```
+(OR)        Download and run adduser.sh file from the repository giving the domain name as the parameter.
+
+Also:
+    upload the fetch accounts with mail attachments.
+Create folders names “FOLDER’ and ’folder’ on the imaptesting account.
+```
+java -jar mailprotocols.jar gov.nist.healthcare.ttt.smtp.util.LoadInbox
+```
+Supply Hostname [example: smtp.gmail.com]
+UserName/Password {any account can be used as this is for sending mail]
+Path Name [use the folder structure from the repo - 2015-Certification-C-CDA-Test-Data-master.zip]
+Dest email: use the foldername@domainmane for each folder
+
+[ett.jar will work as well as it contains mailprotocols.jar]
+
+Point the TTPEdgeDev to TTPDSDEV james server:
+Go to ttpedgedev.sitenv.org/sites/ett and edit application.properties for these lines:
+ett.smtp.host = ttpdsdev.sitenv.org
+ett.starttls.address=unpublishedwellformed1@ttpdsdev.sitenv.org
+ett.other.address=wellformed14@ttpdsdev.sitenv.org
+We are working on pointing the forgot password and other type of services which have been using the nist email server to one of our james. Please find the related entries and point to the james server:
+```
+direct.listener.email.host=ttpdsdev.sitenv.org
+direct.listener.email.port=25
+direct.listener.email.auth=true
+direct.listener.email.username=admin@ttpdsdev.sitenv.org
+direct.listener.email.password=<password here>
+direct.listener.email.starttls=true
+direct.listener.email.gmailStyle=false
+```
+
+To get cert file from keystore : (To make forgot password functionality work with self signed cert of James).
+```
+keytool -export -alias james -keystore keystore -rfc -file james.cert
+keystore password : changeit
+```
+To import james cert to java cacerts:
+Make sure you are in dir which contains cacerts (For example /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/security)
+```
+sudo keytool -keystore cacerts -importcert -alias james -file james.cert
+keystore password : changeit
+```
+
 ## Direct RI server installation steps
 The original document for the installation steps is [here](https://github.com/meaningfuluse/mu2/blob/master/transport/direct-hello-world.md)
 
