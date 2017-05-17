@@ -46,7 +46,8 @@ Download the most recent version of xdstools?.war from the following link:
 
 ## James server installation steps
 ## Direct RI server installation steps
-The original document for the installation steps is [here]
+The original document for the installation steps is [here](https://github.com/meaningfuluse/mu2/blob/master/transport/direct-hello-world.md)
+
 However it is outlined again here (in a shorter version).
 1. Install Java 8 (same steps as above): Note that the direct RI installation page recommends Java 7, we are moving to Java 8 for the whole installation. set JAVA_HOME to this path for the next steps.
 
@@ -60,7 +61,9 @@ For the below case the java home is : /usr/lib/jvm/java-8-openjdk-amd64
      ```
 <TODO: ETT Direct requires a different strength file>
 
-3. There is an issue with the Direct RI derby column size when importing private key in the above step. The following workaround can be used:
+3. Add the domain according to the guide.
+4. Configure the certificates for this domain.
+5. There is an issue with the Direct RI derby column size when importing private key in the above step. The following workaround can be used:
 
 
 1. Download  [db-derby-10.12.1.1-bin.tar.gz](http://apache.cs.utah.edu//db/derby/db-derby-10.12.1.1/db-derby-10.12.1.1-bin.tar.gz)
@@ -81,6 +84,7 @@ For the below case the java home is : /usr/lib/jvm/java-8-openjdk-amd64
      $ sudo ./startup.sh
      ```
 
+6. Configure James as per the RI installation guide; add a user hisp-testing@domain.
 
 
 ## Appendix A
