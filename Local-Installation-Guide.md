@@ -18,7 +18,7 @@ Step 1. Navigate to the ETT's downloadable and executable .jar file (ett.jar) lo
      # create /opt/ttp/logs (-p for parents create, if not present)
      # also, opt is the parent directory; but if you choose a different dir, configure ttpservice accordingly
      sudo mkdir -p /opt/ttp/logs
-     sudo cp downloaded-ett.jar /opt/ttp
+     sudo cp downloaded-ett.jar /opt/ttp/ttp.jar
      sudo cp downloaded-application.properties /opt/ttp
      sudo cp downloaded-ttpservice /etc/init.d    
      sudo chmod u+x /etc/init.d/ttpservice
