@@ -2,15 +2,22 @@ ONC's Transport Testing Platform provides transport and content validation for t
 
 The current release schedule for usability improvements is as follows:   
 
-* Release 1.2.5 - Operating System Updates and AMI Transition: May 18th, 2017
+* Release 1.2.5.1 - C-CDA Validator Update: May 30th, 2017
 
-* Release 1.2.5.1 - Validator Updates: May 30th, 2017
 
 * Release 1.2.6 - Style Sheets, TechLab Prototype:  June 15th, 2017
 
+
+* Release 1.2.6.1 - C-CDA Validator Update: June 25th, 2017, 
+
+
 * Release 2.0 - Style Sheets, TechLab Release: July 20th, 2017
 
+
 * Release 2.0.1 - UI Cleanup: Aug 17th, 2017
+
+
+* Release 2.1 - Surveillance Test Update: Sept 21st, 2017
 
 
 C-CDA Validator updates will be provided on the last Monday of each month.
