@@ -265,6 +265,12 @@ The receiving system must be able to handle symbolic IDs in accordance with the 
 
   * A: The certificate provided for the XDR transactions needs to be used in both sides of the mutual TLS connection (it's loaded into our keystore and your keystore or equivalent).  We don't look for your server certificate, the toolkit is already loaded with the provided, self-signed cert.
 
+ * Q: In the XDR test 8 for mutual TLS, the following test step is used:
+“Verifies the ability of the receiving system to complete a mutual TLS handshake before data is sent across. Certificates for this test can be downloaded from the link at the top of this page. As this is a socket-level test, the full endpoint is not necessary and only hostname and port are to be entered below”.  
+Where can the referenced certs be downloaded from?
+
+  * A: There is a download link above the “Your System as: Sender” with light blue text, “Click to download TLS Certificates”.
+
  * Q: XDR MT Test 30 includes a Direct To Address field, which is only used for async responses in other tests. However, my understanding is that this test is only checking that the SUT can handle the X-DIRECT-FINAL-DESTINATION-DELIVERY header, not that the resulting delivery notification is valid. Am I correct? If so, what is the purpose of the Direct To Address field?
 
   * A:  The X-DIRECT-FINAL-DESTINATION-DELIVERY header is what is checked for this test case.
