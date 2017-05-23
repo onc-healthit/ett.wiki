@@ -413,3 +413,6 @@ The latest version of the JAR file found at the Bit Bucket downloads link is ett
 
   * A:  The current release packages are available here: 
 https://github.com/siteadmin/ett/releases
+
+* Q: Does the ETT require the same unique message ID when the message is sent to multiple recipients, or is it acceptable to have different message IDs for each recipient?
+  * A:  Message IDs must be unique.
