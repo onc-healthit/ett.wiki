@@ -422,3 +422,11 @@ https://github.com/siteadmin/ett/releases
 
 * Q: Does the ETT require the same unique message ID when the message is sent to multiple recipients, or is it acceptable to have different message IDs for each recipient?
   * A:  Message IDs must be unique.
+
+ * Helpful Items:
+ - A good "cheat-sheet" resource for XD* metadata is available at: 
+<http://ihewiki.wustl.edu/wiki/index.php/Notes_on_XDS_Profile>.
+ - A helpful guide for navigating the XDR metadata.  There are also example files in this directory: 
+ftp://ftp.ihe.net/%20TF_Implementation_Material/ITI/examples/XDS.b/ (see ProvideAndRegisterDocument*)
+
+
