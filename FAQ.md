@@ -336,6 +336,10 @@ For XDR MT TEST 38, you are right - ETT acts as a sending Edge by requesting the
 
   The receive part validates the incoming SAML and the send part has the ability to include the headers in the outgoing message.
 
+* Q: The HTTPS XDR test endpoints aren't working properly, specifically XDR Tests 3 & 5.
+
+    * A. Please ensure you have downloaded the certificates and installed them.  The certificates can be found at the top of each test section, beneath the ribbon bar and above the button "Your System as: Sender".  Look for, "Click to download XDR TLS certificates".
+
  - Here are some examples for XDR:
 http://wiki.ihe.net/index.php/XDS.b_Implementation#Example_Provide_and_Register_Document_Set-b_transaction_.28with_full_metadata.29
 
