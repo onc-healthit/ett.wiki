@@ -336,6 +336,12 @@ For XDR MT TEST 38, you are right - ETT acts as a sending Edge by requesting the
 
   The receive part validates the incoming SAML and the send part has the ability to include the headers in the outgoing message.
 
+ - Here are some examples for XDR:
+http://wiki.ihe.net/index.php/XDS.b_Implementation#Example_Provide_and_Register_Document_Set-b_transaction_.28with_full_metadata.29
+
+ftp://ftp.ihe.net/TF_Implementation_Material/ITI/examples/XDS.b/
+(Provide and register examples)
+
 
 ## XDM ##
 
@@ -343,6 +349,11 @@ For XDR MT TEST 38, you are right - ETT acts as a sending Edge by requesting the
 
     * A. Check that the IHE_XDM and SUBSET01 directories have been explicitly created. When the ZIP file is viewed, there should be a specific entry for each directory listing.
 
+ - Some examples for XDM:
+ftp://ftp.ihe.net/Connectathon/samples/XDM_samples/
+
+A table showing the difference in optionality between the different XD* metadata is available in Vol 3 of IHE ITI: 
+<http://www.ihe.net/uploadedFiles/Documents/ITI/IHE_ITI_TF_Vol3.pdf> See table " 4.3.1-3: Sending Actor Metadata Attribute Optionality" starting on page 109.
 
 ## Other ##
 
@@ -428,5 +439,17 @@ Helpful Items:
 <http://ihewiki.wustl.edu/wiki/index.php/Notes_on_XDS_Profile>.
  - A helpful guide for navigating the XDR metadata.  There are also example files in this directory: 
 ftp://ftp.ihe.net/%20TF_Implementation_Material/ITI/examples/XDS.b/ (see ProvideAndRegisterDocument*)
+
+ - Here are some examples for XDR:
+http://wiki.ihe.net/index.php/XDS.b_Implementation#Example_Provide_and_Register_Document_Set-b_transaction_.28with_full_metadata.29
+
+ftp://ftp.ihe.net/TF_Implementation_Material/ITI/examples/XDS.b/
+(Provide and register examples)
+
+ - Some examples for XDM:
+ftp://ftp.ihe.net/Connectathon/samples/XDM_samples/
+
+A table showing the difference in optionality between the different XD* metadata is available in Vol 3 of IHE ITI: 
+<http://www.ihe.net/uploadedFiles/Documents/ITI/IHE_ITI_TF_Vol3.pdf> See table " 4.3.1-3: Sending Actor Metadata Attribute Optionality" starting on page 109.
 
 
