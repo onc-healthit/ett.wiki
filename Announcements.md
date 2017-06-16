@@ -14,6 +14,9 @@ The current release schedule for usability improvements is as follows:
 * Release 2.0.1 - UI Cleanup: Aug 17th, 2017
 
 
+* Release 2.0.1.1 - C-CDA Validator Update: Aug 28th, 2017
+
+
 * Release 2.1 - Surveillance Test Update: Sept 21st, 2017
 
 
