@@ -359,6 +359,22 @@ ftp://ftp.ihe.net/Connectathon/samples/XDM_samples/
 A table showing the difference in optionality between the different XD* metadata is available in Vol 3 of IHE ITI: 
 <http://www.ihe.net/uploadedFiles/Documents/ITI/IHE_ITI_TF_Vol3.pdf> See table " 4.3.1-3: Sending Actor Metadata Attribute Optionality" starting on page 109.
 
+## C-CDA ##
+
+* Q. Can multiple organizations be included as information recipients within the <information Recipient> element?
+
+    * A. CDA allows for 0..* information Recipients.  You should include more than one informationRecipient if you’d like to send information to multiple organizations.
+
+
+* Q. How can CCDA xml files for interoperability modules be created to include multiple races and ethnicities?
+
+    * A. There is an extension package that may be used.
+sdtc:raceCode
+sdtc:ethnicGroupCode
+See the C-CDA companion guide for additional details:
+http://www.hl7.org/implement/standards/product_brief.cfm?product_id=447
+
+
 ## Other ##
 
 * Q: Is it safe to send Protected Health Information (PHI) to NIST tooling?
@@ -438,7 +454,7 @@ https://github.com/siteadmin/ett/releases
 * Q: Does the ETT require the same unique message ID when the message is sent to multiple recipients, or is it acceptable to have different message IDs for each recipient?
   * A:  Message IDs must be unique.
 
-Helpful Items:
+## Helpful Items ##
  - A good "cheat-sheet" resource for XD* metadata is available at: 
 <http://ihewiki.wustl.edu/wiki/index.php/Notes_on_XDS_Profile>.
  - A helpful guide for navigating the XDR metadata.  There are also example files in this directory: 
