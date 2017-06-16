@@ -1,6 +1,11 @@
 1. Restore tests for the 2014 Edition to the UI
+
 2. Remove IMAP/POP 12 tests
+
 3. DCDT issue fixed whereby test case selection is prompted after reset
+
 4. Content-Disposition check in the direct validation  enhanced to allow paranthesis inside quotes
+
 5. SMTP MT 41 removed from h1 testing
+
 6. Fixed: Message Validators showing Criteria instead of C-CDA Document Type
