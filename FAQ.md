@@ -359,6 +359,20 @@ ftp://ftp.ihe.net/Connectathon/samples/XDM_samples/
 A table showing the difference in optionality between the different XD* metadata is available in Vol 3 of IHE ITI: 
 <http://www.ihe.net/uploadedFiles/Documents/ITI/IHE_ITI_TF_Vol3.pdf> See table " 4.3.1-3: Sending Actor Metadata Attribute Optionality" starting on page 109.
 
+* Q. I have tried to validate some XDM zip's, but it seems that the validator stops at point 'Decoding ZIP'. 
+It works with the sample found on ftp://ftp.ihe.net/Connectathon/samples/ITI-profiles/XDM_samples/ but if you try to decompress and compress it again, it does not work anymore.
+
+I've tried with different compressing algorithm like 'Deflate', 'Deflate64', 'LZMA', 'PPMd', 'BZIP2', but none of them works. If you try with those kind of algorithm, you will see java exceptions of the validator saying 'not supported algorithm...'
+So my question now is how to compress files to create a valid XDM-Zip?
+
+    * A. Tested working solutions are:
+
+* Using of 7-Zip (17.00 beta) -> But you have to set the 'relative path' again in the GUI.
+* Using of MacOS X line command, navigate to the folder that contains all XDM-files and use 'zip -r <archiveName> *'
+* Using WinRAR 5.40 (64bit) -> make shure that value 'Store relativ path' under tab 'Files' is selected
+The IHE specification states to use the ZIP format, not the RAR format for compression.
+
+
 ## C-CDA ##
 
 * Q. Can multiple organizations be included as information recipients within the <information Recipient> element?
