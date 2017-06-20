@@ -2,6 +2,22 @@
 
 ## Direct ##
 
+* Q: We are testing the "Send a Direct Message" functionality as part of our H1 testing:
+https://ttpedge.sitenv.org/ttp/#/direct/send
+But are having an issue with the SHA-256 option.  Can you confirm the SHA-256 option is sending the correct hash? It appears to be sending the SHA-1 hash in the message.
+
+    * A: The first is the hash used to sign the Direct message.  The second is the hash that is used in the XD* metadata and refers only to the hash of the attachment itself.  These are two separate hashes, calculated independently.
+
+The first hash is defined in the Direct Applicability Statement. 
+Version 1.0 mentions both SHA-1 and SHA-256 which is why the Direct portion of the ETT tooling allows both to be used for testing.
+
+The second hash (which is the one from the SOAP body below) is part of the XD* metadata.  The definition of the hash slot is in IHE ITI TF Vol 3 Table 4.2.3.2-1 (page 64)
+<http://www.ihe.net/uploadedFiles/Documents/ITI/IHE_ITI_TF_Vol3.pdf>. 
+The data type for this hash is "SHA1" only.
+
+The document metadata is separate from the signing of the Direct message.
+
+
 * Q: Why am I not receiving a validation report?
     * A: Please verify that you have registered your direct address with a corresponding contact address which is where the validation report will be delivered, see https://ttpedgetest.sitenv.org/ttp/#/direct/register.  If you have registered, please check the spam folder to see if the validation report has been held there.  Also, the local mailbox (the part before the '@' symbol) portion is case-sensitive;verify that the case in what was registered matches what is being sent.
 
