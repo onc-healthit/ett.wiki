@@ -365,9 +365,9 @@ ftp://ftp.ihe.net/TF_Implementation_Material/ITI/examples/XDS.b/
 
 ## XDM ##
 
-* Q. My XDM is not being validated because the tooling says it cannot find the metadata, or cannot open the zip, or is not moving forward in the validation steps.
+* Q: My XDM is not being validated because the tooling says it cannot find the metadata, or cannot open the zip, or is not moving forward in the validation steps.
 
-    * A. Check that the IHE_XDM and SUBSET01 directories have been explicitly created. When the ZIP file is viewed, there should be a specific entry for each directory listing.
+    * A: Check that the IHE_XDM and SUBSET01 directories have been explicitly created. When the ZIP file is viewed, there should be a specific entry for each directory listing.
 
  - Some examples for XDM:
 ftp://ftp.ihe.net/Connectathon/samples/XDM_samples/
@@ -375,7 +375,7 @@ ftp://ftp.ihe.net/Connectathon/samples/XDM_samples/
 A table showing the difference in optionality between the different XD* metadata is available in Vol 3 of IHE ITI: 
 <http://www.ihe.net/uploadedFiles/Documents/ITI/IHE_ITI_TF_Vol3.pdf> See table " 4.3.1-3: Sending Actor Metadata Attribute Optionality" starting on page 109.
 
-* Q. I have tried to validate some XDM zip's, but it seems that the validator stops at point 'Decoding ZIP'. 
+* Q: I have tried to validate some XDM zip's, but it seems that the validator stops at point 'Decoding ZIP'. 
 It works with the sample found on ftp://ftp.ihe.net/Connectathon/samples/ITI-profiles/XDM_samples/ but if you try to decompress and compress it again, it does not work anymore.
 
 I've tried with different compressing algorithm like 'Deflate', 'Deflate64', 'LZMA', 'PPMd', 'BZIP2', but none of them works. If you try with those kind of algorithm, you will see java exceptions of the validator saying 'not supported algorithm...'
@@ -391,14 +391,14 @@ The IHE specification states to use the ZIP format, not the RAR format for compr
 
 ## C-CDA ##
 
-* Q. Can multiple organizations be included as information recipients within the <information Recipient> element?
+* Q: Can multiple organizations be included as information recipients within the <information Recipient> element?
 
-    * A. CDA allows for 0..* information Recipients.  You should include more than one informationRecipient if you’d like to send information to multiple organizations.
+    * A: CDA allows for 0..* information Recipients.  You should include more than one informationRecipient if you’d like to send information to multiple organizations.
 
 
-* Q. How can CCDA xml files for interoperability modules be created to include multiple races and ethnicities?
+* Q: How can CCDA xml files for interoperability modules be created to include multiple races and ethnicities?
 
-    * A. There is an extension package that may be used.
+    * A: There is an extension package that may be used.
 sdtc:raceCode
 sdtc:ethnicGroupCode
 See the C-CDA companion guide for additional details:
@@ -465,6 +465,60 @@ https://www.healthit.gov/sites/default/files/implementationguidefordirectedgepro
 * Q: What is the process for configuring a SUT for Mutual TLS Authentication? I understand that the SUT can download the cert from the ETT for it to trust the tool. How does the ETT trust the SUT?
 
    * A:  That same cert will need to be loaded into the SUT as well.  The same cert is used for both sides of the mutual TLS connection.
+
+* Q: Do HTTPS end points work, it isn’t working for us.  
+
+   * A:  Vendors need to be aware of the following when using HTTPS endpoints.
+1.	SUT has to import the ETT published certificates to use for Mutual TLS.
+2.	They need to provide these certs in the Mutual TLS handshake when using HTTPS.
+3.	Sometimes when using the ETT certs, vendors encounter exceptions. 
+a.	Here is an example: 
+i.	 When attempting to run tests in the Edge Test Tool, we added the Certificates into our system. We noticed a critical failure and were unable to send a message due to an issue we found with the cert.pem file. There is a Core Java feature that requires the contents of the subject (CN) to match the host. What we expected was CN=ttedge.sitenv.org but what we saw was CN=test.
+
+To fix the above problem identified in bullet #3, the vendor can use the approaches outlined below.
+a.	If there are issues with the CN name, it is possible to map the host file (1).
+b.	Alternatively make a change programmatically per the IHE recommendation (2).  
+
+It is acceptable to use the hostname implementation approach or the approach identified by the IHE.  Using the approach identified in the IHE wiki will allow you to interoperate with other Endpoints who follow the IHE spec and provide certificates which don’t have the right CN value.
+If you did it programmatically, you set the address as the requirement; however, the host name approach is also fine as long as you know that in the real world might encounter the same issue and you will have add more host names. 
+
+
+(1) Please see the post below for the host file mapping solution.
+
+“What we expected was CN=ttedge.sitenv.org but what we saw was CN=test.
+
+To resolve this issue, we added a entry into our host file to map "test" to "ttpedge.sitenv.org." Please confirm this approach is acceptable.”
+
+https://groups.google.com/d/msgid/edge-test-tool/1f1c6fdd-834e-44d9-856d-57d4a07ed391%40googlegroups.com.
+
+
+(2) Please see the posts below for the IHE programming solution.
+How do I eliminate exceptions caused by Certificate mismatches with the server host name?
+The ATNA profile says nothing about whether the DNS name of the host must match the name specified in the certificate. It assumes that posession of the certificate with the private key is sufficient to protect the connection. 
+By default, the Java HttpsURLConnection verifies the DNS name of the host against that of the certificate. If you want to disable this, the easiest way is to add the following lines of code somewhere in the initialization of your application. 
+        HttpsURLConnection.setDefaultHostnameVerifier(
+                    new HostnameVerifier() {
+                        public boolean verify(String hostname, SSLSession session) 
+                        {
+                            return true; 
+                        }                            
+                    }
+                );
+Alternatively you can call setHostnameVerifier on your URLConnection. 
+        connection.setHostnameVerifier(
+                    new HostnameVerifier() {
+                        public boolean verify(String hostname, SSLSession session) 
+                        {
+                            return true; 
+                        }                            
+                    }
+                );
+
+
+http://wiki.ihe.net/index.php/ATNA_FAQ#How_do_I_eliminate_exceptions_caused_by_Certificate_mismatches_with_the_server_host_name.3F
+
+https://groups.google.com/d/msgid/edge-test-tool/068f7a3c-365b-4a30-bc86-d1a6eb794590%40googlegroups.com.
+
 
 * Q: Does ETT has added the following accredited trust bundle into the testing system?
 
