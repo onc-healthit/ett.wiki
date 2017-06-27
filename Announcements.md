@@ -2,8 +2,6 @@ ONC's Transport Testing Platform provides transport and content validation for t
 
 The current release schedule for usability improvements is as follows:   
 
-* Release 1.2.6.1 - C-CDA Validator Update: June 26th, 2017
-
 * Release 2.0 - Style Sheets, Techlab Release Preview [Click to Dowload](https://github.com/siteadmin/ett/blob/resources/documentation/guides/ETT - HealthIT Rebranding (v5).pptx?raw=true)
 
 * Release 2.0 - Style Sheets, TechLab Release: July 20th, 2017
