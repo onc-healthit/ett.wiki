@@ -2,7 +2,7 @@ ONC's Edge Testing Tool provides transport and content validation for the 2014-2
 
 The current release schedule for usability improvements is as follows:   
 
-* Release 2.0 - Style Sheets, Techlab Release Preview [Click to Dowload](https://github.com/siteadmin/ett/blob/resources/documentation/guides/ETT - HealthIT Rebranding (v5).pptx?raw=true)
+* Release 2.0 - Style Sheets, TechLab Release Preview [Click to Dowload](https://github.com/siteadmin/ett/blob/resources/documentation/guides/ETT - HealthIT Rebranding (v5).pptx?raw=true)
 
 * Release 2.0 - Style Sheets, TechLab Release: July 20th, 2017
 
