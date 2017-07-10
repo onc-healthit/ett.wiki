@@ -474,7 +474,22 @@ Since the translation elements are having a conformance statement of “MAY” a
 
 ## Other ##
 
+* Q; Question: In our implementation and definition of our Edge system and our HISP, we are not able to use the ETT as our HISP to connect to our Edge system.  (This reference from the Federal Register’s published Final Rule supports our implementation: https://www.federalregister.gov/d/2015-25597/p-1114. Relevant text in the screenshot below).
+
+For XDR Test 5, the ETT "More Info" link says:
+
+Description:
+Verify that an Edge system can receive a properly formatted XDR message. The SUT will receive the XDR message with a 'direct:from' and 'direct:to' address of testcase5@ttpedge.sitenv.org. This was designed to require the SUT's endpoint as the only input parameter.
+
+Expected Result:
+Edge system is capable of receiving and processing a valid message with Full Metadata, test procedure may include other details for verification. Test Tool is satisfied with a good response.
+
+Because that is not a domain that we manage, our system is rejecting the XDR messages. To resolve this issue, we have mapped inbound XDR messages with a To address domain of @ttpedge.sitenv.org to a domain that we manage in order to successfully receive these messages. We have been able to successfully complete these tests.
+
+    * A: The demonstration of a successful receipt of the message is the benchmark. The domain mapping approach you describe is acceptable. 
+
 * Q: Is it safe to send Protected Health Information (PHI) to NIST tooling?
+
     * A: No.  Never send Protected Health Information (PHI) to the ETT server.  If necessary, local copies of our tooling can be downloaded and installed.  DO NOT send live data to the tool on our website, there is no protection for PHI/PII.
 
 * Q: How do we differentiate between a PRN medication and a Daily once frequency medication?
