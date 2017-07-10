@@ -458,6 +458,11 @@ The localCodeRepositoryDir is the path to the folders (e.g. ICD9CM_DX, ICD9CM_SG
 The localValueSetRepositoryDir is the path to the VSAC folder that contains all of the value set files.
 I believe the application is hard-coded to look for those particular folders in order to process the files within.  That may be case-sensitive... 
 
+* Q: Hello, were there any updates made to the tool? I'm getting this same error with problem codes for "no known problems".  
+
+    * A: No specific updates were made to the tool to remove the validation for the “No Known Problems”. 
+Are you following the HL7 example at http://hl7-c-cda-examples.herokuapp.com/examples/view/7353a215efda8dfe3fbacb19abbb90756ce14bab
+
 ## Other ##
 
 * Q: Is it safe to send Protected Health Information (PHI) to NIST tooling?
