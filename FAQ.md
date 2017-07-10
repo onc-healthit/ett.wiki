@@ -463,6 +463,15 @@ I believe the application is hard-coded to look for those particular folders in 
     * A: No specific updates were made to the tool to remove the validation for the “No Known Problems”. 
 Are you following the HL7 example at http://hl7-c-cda-examples.herokuapp.com/examples/view/7353a215efda8dfe3fbacb19abbb90756ce14bab
 
+* Q: Hoping to obtain some clarity around representing NDC codes for administered immunizations in the C-CDA.
+
+NDC is published as a standard for immunizations as a CCDS element and the ONC's CCDS companion guide cites that it's supported as a translational element accompanying the CVX code in CDA R2.1. Looking at the 2.1 IG, NDC is referenced within the Immunization Medication Information entry-level template with the Vaccine Clinical Drug value set stating: "Value set intensionally defined from RXNORM (OID: 2.16.840.1.113883.6.88), comprised of those codes whose ingredients map to NDC codes that the CDC associates with CVX codes." Reading this and viewing the provided examples it appears as though the IG expects only RxNorm codes (not NDC) to be used as translational element entries mapping between an NDC and a CVX.
+
+NDC's are not actually included anywhere in the certification test data/validation for immunizations (only CVX), and I'm struggling to find any examples of their use for immunizations in C-CDA. Is there a specific expectation of how NDC codes are to be represented in C-CDA docs (if at all) to satisfy the ONC's CCDS standard?
+ 
+    * A: The test data contains CVX because that is accompanied with a SHALL requirement in the C-CDA IG.
+Since the translation elements are having a conformance statement of “MAY” and not a “SHALL”, you could choose to use the NDC codes mapped to the CVX codes in the translation element as specified by the CCG.
+
 ## Other ##
 
 * Q: Is it safe to send Protected Health Information (PHI) to NIST tooling?
