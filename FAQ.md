@@ -131,7 +131,11 @@ MT 38: processeddispatched6@ttpedge.sitenv.org
 MT 43: processedtimeoutfailure@ttpedge.sitenv.org
 MT 44: processedfailure@ttpedge.sitenv.org
 
-* Edge XDR Test 5 (Receive): I am getting Request from ETT tool I validate it and genererate the below response with return type "String"
+* Q: Edge XDR Test 6 (Send): I need to check the integrity, but can't because ETT tool generated HASH is in SHA-1 and is giving a mismatch error.  How do I check D* integrity test case along with b1?  Is there any link to check this? 
+
+    * A: For this test, all the SUT needs to do is establish an HTTPS connection using the provided certificates.  Please download the certificates found at the top of the page.
+
+* Q: Edge XDR Test 5 (Receive): I am getting Request from ETT tool I validate it and genererate the below response with return type "String"
 
 Content-Type: multipart/related; boundary=MIMEBoundaryurn_uuid_45f3cde8-1e8f-4f81-bfdb-c40365cc698a; type="application/xop+xml"; start="0.urn:uuid:45f3cde8-1e8f-4f81-bfdb-c40365cc698a@apache.org"; start-info="application/soap+xml"; action="urn:ihe:iti:2007:ProvideAndRegisterDocumentSet-bResponse"...
 
