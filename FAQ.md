@@ -65,6 +65,12 @@ The document metadata is separate from the signing of the Direct message.
 
 ## Direct Edge -- SMTP/POP/IMAP ##
 
+* Q: The Edge test case SMTP 18 states, the SUT needs to connect to the ETT SMTP server using the credentials vendor...@ttpds.sitenv.org / vendortesting123 and send an email to wellf...@ttpedge.sitenv.org".
+
+Is the ETT SMTP server ttpds.siteenv.org?
+
+    * A:  Yes, ttpds.sitenv.org is the SMTP ETT server.
+
 * Q: I entered my profile information, went to message tracking and followed the instructions for each of the testcases.   These test cases are failing: EDGE SMTP MT Test 18(a), EDGE SMTP MT Test 47(a), EDGE SMTP MT Test 45 and    EDGE SMTP MT Test 46.  Can anyone outline the procedure of testing these?
 
     * A: For EDGE SMTP MT Test 45 and EDGE SMTP MT Test 46 you need to have Disposition-Notification-Options header for the test case to pass. Try the test cases again with the required header.
