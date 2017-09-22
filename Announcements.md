@@ -2,8 +2,6 @@ ONC's Edge Testing Tool provides transport and content validation for the 2014-2
 
 The current release schedule for usability improvements is as follows:  
 
-* Release 2.1 - Surveillance Test Update: Sept 21st, 2017
-
 * Release 2.1.0.1 – Sept 25th: CCDA Validator release
 
 * Release 2.1.1 – Oct 17th: Direct Page Makeover
