@@ -46,10 +46,6 @@ The document metadata is separate from the signing of the Direct message.
     * A: The Direct section of the tool always returns validation reports because it has no programmatic way of knowing what the endpoint is being used for.  If the test you are running doesn't need a validation report, the validation
  report can be ignored.  The tool accepts wrapped or unwrapped because of backward compatibility with
  the previous round of certification where wrapped was optional. Information on whether the message was wrapped or unwrapped is contained in the validation report.  Edge test cases won't produce separate validation reports.
-
-* Q: SMTP MT Test 1 (Message to Bad Address); I am responding with a DSN rather than an MDN. I am using SMTP for both sending and receiving.  I am not using IMAP or POP at this time. Is that acceptable?  If not, why not? 
-
-    * A: For these cases, ETT acts as the EDGE SMTP sender (and also the notification SMTP receiver) - and so, the ETT is set up to check for the MDNs in the failure15@ttpds.sitenv.org inbox. The SMTP/SMTP cases are designed such that ETT as an Edge SMTP server sends through the HISP, and expects the HISP to deliver the mail to its inbox failure15@hisp-testing2.nist.gov.
  
 * Q: I'm not getting validation emails from the Direct Testing part of the ETT.
 
@@ -65,11 +61,20 @@ The document metadata is separate from the signing of the Direct message.
 
 ## Direct Edge -- SMTP/POP/IMAP ##
 
+* Q: We are testing SMTP Test 8, 14 (Send), per the test in the ETT and following the user guide and it keeps failing.  Do we need to install a certificate for this test?  We also checked our Direct server and it works with the other Direct protocol tests.
+ 
+
+    * A:  This is a SMTP protocol test, not a DIRECT test.   If you send using Direct to an SMTP endpoint, it will always fail.  A Direct message employs an encryption standard using the certificates published in DNS/LDAP built on the top of SMTP to allow the secure exchange of messages; whereas, plain SMTP does not.
+
 * Q: The Edge test case SMTP 18 states, the SUT needs to connect to the ETT SMTP server using the credentials vendor...@ttpds.sitenv.org / vendortesting123 and send an email to wellf...@ttpedge.sitenv.org".
 
 Is the ETT SMTP server ttpds.siteenv.org?
 
     * A:  Yes, ttpds.sitenv.org is the SMTP ETT server.
+
+* Q: SMTP MT Test 1 (Message to Bad Address); I am responding with a DSN rather than an MDN. I am using SMTP for both sending and receiving.  I am not using IMAP or POP at this time. Is that acceptable?  If not, why not? 
+
+    * A: For these cases, ETT acts as the EDGE SMTP sender (and also the notification SMTP receiver) - and so, the ETT is set up to check for the MDNs in the failure15@ttpds.sitenv.org inbox. The SMTP/SMTP cases are designed such that ETT as an Edge SMTP server sends through the HISP, and expects the HISP to deliver the mail to its inbox failure15@hisp-testing2.nist.gov.
 
 * Q: I entered my profile information, went to message tracking and followed the instructions for each of the testcases.   These test cases are failing: EDGE SMTP MT Test 18(a), EDGE SMTP MT Test 47(a), EDGE SMTP MT Test 45 and    EDGE SMTP MT Test 46.  Can anyone outline the procedure of testing these?
 
