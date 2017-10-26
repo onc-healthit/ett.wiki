@@ -117,6 +117,22 @@ The James Certificate is used to encrypt the communication with SMTP/POP/IMAP pr
 
 ## Direct Edge -- XDR ##
 
+* Q: I ran XDR 5 with his endpoint and I see this error in the logs. 
+Caused by: { code:"500" extendedCode:"0" reason:"XdsInternal error 
+SOAP Fault: com.ctc.wstx.exc.WstxParsingException: Undeclared namespace 
+prefix "soapenv"  at [row,col {unknown-source}]: [1,158]" reasonPhrase:"Internal Server Error" }
+
+ * A: expand on the error message, the requirement that the format (Simple SOAP vs MTOM) be the same is specified in IHE ITI Technical Framework, Volume 2, Appendix V: V.8.1 Simple SOAP vs MTOM, "Both the request and the response messages shall use the same encoding."
+
+More readable descriptions and the background behind this requirement can be found:
+
+https://wiki.ihe.net/index.php/XDS.b_Implementation#More_on_MTOM_vs_MTOM.2FXOP
+https://wiki.ihe.net/index.php/XDS.b_Implementation#Interpreting_Web_Services_Specifications_for_XDS.b_and_XCA
+
+Most web service packages/libraries (such as Apache Axis2, etc) will make this switch automatically.
+
+- The timeout for the registry / XDS Toolkit is 60 seconds.
+
 * Q: What are the XDR Endpoints?
 
  * A: The endpoints can be found at: https://github.com/siteadmin/ett/wiki/XDR-Endpoints
