@@ -255,7 +255,7 @@ and validator; however for load balancing purposes, the validator is installed i
 2. MDHT Validator requires additional configuration.
 
 
-## Appendic C - MySQL installation
+## Appendix C - MySQL installation
 
 1. Install mysql
 
