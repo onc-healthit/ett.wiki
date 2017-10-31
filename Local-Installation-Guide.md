@@ -274,7 +274,7 @@ and validator; however for load balancing purposes, the validator is installed i
     `mysql direct -u direct < createdb.sql`
 
 
-##Appendix D - Name server
+## Appendix D - Name server
 
 Follow the "Direct RI server steps" - since it comes with name services (the steps corresponding to James server
 need to be skipped, since ETT has a listener in the port 25).
