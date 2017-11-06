@@ -6,6 +6,6 @@ The current release schedule for usability improvements is as follows:
 
 * Release 2.1.2.1 - Nov 27th, 2017: C-CDA Validator Update
 
-* Release 2.2 - Jan 18th, 2018: Update R2.1 Validator Page
+* Release 2.2 - Jan 18th, 2018: Hosting Migration Update
 
 C-CDA Validator updates will be provided on the last Monday of each month.
