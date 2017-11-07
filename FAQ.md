@@ -68,9 +68,10 @@ The document metadata is separate from the signing of the Direct message.
 However nothing is hitting our SMTP server. I was able to get messages from the DCDT tests as well as
  Send Direct Message tests. Am I missing a setup somewhere?
 
-    * A: Ensure you have uploaded your cert/trust anchor in the left sidebar under profile here: 
+    * A: Ensure you have uploaded your cert/trust anchor in the left sidebar under profile here:
 
 https://ttpedge.sitenv.org/ttp/#/hisp/mu2
+
 We see this in the logs:
 WARN  11:03:15,208 | org.nhindirect.stagent.trust.TrustModel | enforce(OutgoingMessage message) - 
 could not trust any certificates for recipient H.......@....com
