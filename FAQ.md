@@ -59,6 +59,18 @@ The document metadata is separate from the signing of the Direct message.
 
     * A: The certificate that you are selecting is the “Signing Certificate”. So a GOOD CERT will send a message with a signing certificate that is valid.  The trust anchor, that you have, should dictate whether messages from a particular address is accepted or rejected. If you don’t have the right trust anchor, then the message should be rejected. That is the expected behavior.
 
+ * Q: Not sure what I'm missing. I've uploaded the trust cert and the log shows a message sent to the proper address 
+
+1: SENDING EMAIL WITH MESSAGE DISPOSITION NOTIFICATION HEADER TO sand...@direct....
+2: Email sent Successfully
+3: Message-ID of the email sent
+
+However nothing is hitting our SMTP server. I was able to get messages from the DCDT tests as well as Send Direct Message tests. Am I missing a setup somewhere?
+
+    * A: Ensure you have uploaded your cert/trust anchor in the left sidebar under profile here: https://ttpedge.sitenv.org/ttp/#/hisp/mu2
+We see this in the logs:
+WARN  11:03:15,208 | org.nhindirect.stagent.trust.TrustModel | enforce(OutgoingMessage message) - could not trust any certificates for recipient H.......@....com
+
 ## Direct Edge -- SMTP/POP/IMAP ##
 
 * Q: We are testing SMTP Test 8, 14 (Send), per the test in the ETT and following the user guide and it keeps failing.  Do we need to install a certificate for this test?  We also checked our Direct server and it works with the other Direct protocol tests.
