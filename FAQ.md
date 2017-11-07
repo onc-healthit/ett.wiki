@@ -65,7 +65,8 @@ The document metadata is separate from the signing of the Direct message.
 2: Email sent Successfully
 3: Message-ID of the email sent
 
-However nothing is hitting our SMTP server. I was able to get messages from the DCDT tests as well as Send Direct Message tests. Am I missing a setup somewhere?
+However nothing is hitting our SMTP server. I was able to get messages from the DCDT tests as well as
+ Send Direct Message tests. Am I missing a setup somewhere?
 
     * A: Ensure you have uploaded your cert/trust anchor in the left sidebar under profile here: 
 
