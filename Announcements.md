@@ -2,8 +2,6 @@ ONC's Edge Testing Tool provides transport and content validation for the 2014-2
 
 The current release schedule for usability improvements is as follows:  
 
-* Release 2.1.2.2 - Dec 14th, 2017: SMTP Tests, add AUTH LOGIN
-
 * Release 2.2 - Jan 18th, 2018: Hosting Migration Update
 
 C-CDA Validator updates will be provided on the last Monday of each month.
