@@ -150,7 +150,7 @@ Most web service packages/libraries (such as Apache Axis2, etc) will make this s
 
 - The timeout for the registry / XDS Toolkit is 60 seconds.
 
-* Q: What are the XDR Endpoints?
+* Q: What are the XDR, Direct From Address, email endpoints?
 
  * A: The endpoints can be found at: https://github.com/siteadmin/ett/wiki/XDR-Endpoints
 
