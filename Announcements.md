@@ -2,10 +2,10 @@ ONC's Edge Testing Tool provides transport and content validation for the 2014-2
 
 The current release schedule for usability improvements is as follows:  
 
-* Release 2.1.2.3 - C-CDA Validator Update
+* Release 2.1.2.3 - Jan 29th, 2018: C-CDA Validator Update
 
 * Release 2.2 - Feb 15th, 2018: Validator UI Update
 
-* Release 2.2.1 - AHRQ Hosting - Issues Release
+* Release 2.2.1 - Mar 15th, 2018: AHRQ Hosting - Issues Release
 
 C-CDA Validator updates will be provided on the last Monday of each month.
