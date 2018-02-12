@@ -78,16 +78,15 @@ could not trust any certificates for recipient H.......@....com
 
 * Q: What are the SMTP MT addresses?
 
-    * A: The addresses are:
+    * A: The addresses are listed below.  Also consult with your ALT for any changes or updates.
       - SMTP MT Test 21:  processeddispatched6@ttpedge.sitenv.org	
       - SMTP MT Test 23:  badaddresst@ttpds2.siten.org	 
-      - SMTP/IMAP MT Test 24:  provider1@direct2.sitenv.org	 
+      - SMTPMT Test 24:  provider1@direct2.sitenv.org	 
       - SMTP MT Test 25:  failure15@ttpds.sitenv.org	 
       - SMTP MT Test 26:  nomdn8@ttpedge.sitenv.org	 
       - SMTP MT Test 27:  processedonly5@ttpedge.sitenv.org	 
       - SMTP MT Test 29:  processeddispatched6@ttpedge.sitenv.org
-
-         
+        
 
 ## Direct Edge -- SMTP/POP/IMAP ##
 
