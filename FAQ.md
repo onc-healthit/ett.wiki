@@ -76,6 +76,19 @@ We see this in the logs:
 WARN  11:03:15,208 | org.nhindirect.stagent.trust.TrustModel | enforce(OutgoingMessage message) - 
 could not trust any certificates for recipient H.......@....com
 
+* Q: What are the SMTP MT addresses?
+
+    * A: The addresses are:
+      - SMTP MT Test 21:  processeddispatched6@ttpedge.sitenv.org	
+      - SMTP MT Test 23:  badaddresst@ttpds2.siten.org	 
+      - SMTP/IMAP MT Test 24:  provider1@direct2.sitenv.org	 
+      - SMTP MT Test 25:  failure15@ttpds.sitenv.org	 
+      - SMTP MT Test 26:  nomdn8@ttpedge.sitenv.org	 
+      - SMTP MT Test 27:  processedonly5@ttpedge.sitenv.org	 
+      - SMTP MT Test 29:  processeddispatched6@ttpedge.sitenv.org
+
+         
+
 ## Direct Edge -- SMTP/POP/IMAP ##
 
 * Q: We are testing SMTP Test 8, 14 (Send), per the test in the ETT and following the user guide and it keeps failing.  Do we need to install a certificate for this test?  We also checked our Direct server and it works with the other Direct protocol tests.
