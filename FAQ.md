@@ -705,5 +705,8 @@ ftp://ftp.ihe.net/Connectathon/samples/XDM_samples/
 A table showing the difference in optionality between the different XD* metadata is available in Vol 3 of IHE ITI: 
 <http://www.ihe.net/uploadedFiles/Documents/ITI/IHE_ITI_TF_Vol3.pdf> See table " 4.3.1-3: Sending Actor Metadata Attribute Optionality" starting on page 109.
 
+* Q: How do I check the SHA value of a message digest.
 
-
+  * A:  You can use the Linux command 'sha1sum': ...IHE_XDM/SUBSET01$ sha1sum DOCUMEN.XML
+986f71360224a1bec649d9e49e91e51bce29de07  DOCUMEN.XML
+An alternative, using a MS-Windows OS, right-click on the Document file and select 'Calculate Digest'.  Selecting 'Properties' will also display the file size.
