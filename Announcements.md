@@ -4,6 +4,6 @@ The current release schedule for usability improvements is as follows:
 
 * Release 2.3 - Mar 15th, 2018: AHRQ Hosting - Issues Release
 
-* Release 2.3.1 - Mar 26th, 2018: C-CDA Validator Update
+* Release 2.3.0.1 - Mar 26th, 2018: C-CDA Validator Update
 
 C-CDA Validator updates will be provided on the last Monday of each month.
