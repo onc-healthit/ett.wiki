@@ -146,6 +146,10 @@ The James Certificate is used to encrypt the communication with SMTP/POP/IMAP pr
 
 ## Direct Edge -- XDR ##
 
+* Q: The end point I've been testing with is the following: https://vs-... I also just tried running the XDR Validator, and seem to be running into errors there as well.
+
+ * A: Please ensure you have installed the certificates needed for testing.  The Direct certificates can be found on the Direct Home page (https://ttpedge.sitenv.org/ttp/#/direct) and the XDR certificates can be found on the Edge XDR Page (https://ttpedge.sitenv.org/ttp/#/edge/xdr).
+
 * Q: I ran XDR 5 with his endpoint and I see this error in the logs. 
 Caused by: { code:"500" extendedCode:"0" reason:"XdsInternal error 
 SOAP Fault: com.ctc.wstx.exc.WstxParsingException: Undeclared namespace 
