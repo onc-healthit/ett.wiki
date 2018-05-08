@@ -2,6 +2,10 @@
 
 ## Direct ##
 
+* Q: We are trying to use the "Send a Direct Message" from the Edge Testing Tool to our implementation and are showing a "time-out" status in the Message Status portal.
+
+    * A: Please unsure that you have installed the Trust Anchor for the ETT into your system.
+
 * Q: We are testing the "Send a Direct Message" functionality as part of our H1 testing:
 https://ttpedge.sitenv.org/ttp/#/direct/send
 But are having an issue with the SHA-256 option.  Can you confirm the SHA-256 option is sending the correct hash? It appears to be sending the SHA-1 hash in the message.
@@ -17,15 +21,16 @@ The data type for this hash is "SHA1" only.
 
 The document metadata is separate from the signing of the Direct message.
 
-
 * Q: Why am I not receiving a validation report?
+
     * A: Please verify that you have registered your direct address with a corresponding contact address which is where the validation report will be delivered, see https://ttpedgetest.sitenv.org/ttp/#/direct/register.  If you have registered, please check the spam folder to see if the validation report has been held there.  Also, the local mailbox (the part before the '@' symbol) portion is case-sensitive;verify that the case in what was registered matches what is being sent.
 
-
 * Q: Why can't the ETT find my certificate via LDAP?
+
     * A: Please make sure that the LDAP server and port are accessible and not blocked by a firewall.  We have been told of issues with older library packages (such as ApacheDS) that were resolved when the library packages were upgraded.
 
 * Q: The proctor sheet states: “using the health module functionality, the user sends an encrypted and signed direct “wrapped” message payload to the ETT Direct to email address.”  Where is the ETT Direct to email address?
+
     * A: Use: https://ttpedge.sitenv.org/ttp/#/direct
       - If you are using CCDA R1.1, the scope and direct addresses are in the lower section of the page. Clicking the widget on the right side, for the corresponding address, will copy it to your clipboard.
       - If you are using CCDA R2.1, the direct address will be generated when you select the document you
@@ -51,15 +56,15 @@ The document metadata is separate from the signing of the Direct message.
 
     * A: The address registered, needs to have a contact email address associated with it.  
  
- * Q: SMTP MT Test 39, 40 and 41 are not working. All have been working for us previously. After clicking "Run", I see no attempt at an inbound SMTP connection to my server. I have tried using both a hostname and an IP address.
+* Q: SMTP MT Test 39, 40 and 41 are not working. All have been working for us previously. After clicking "Run", I see no attempt at an inbound SMTP connection to my server. I have tried using both a hostname and an IP address.
 
     * A: Please upload your trust anchor/public cert using the "Upload Certificate" on the left bottom corner of the "More Info" section for the these tests.
 
- * Q: I have imported the invalid trust anchor in DIRECT Server & removed the valid Trust anchor of the ETT. I'm sending an email from the ETT, selecting "GOOD_CERT" what is the expected functionality. My DIRECT Server is not rejecting this message, though I have an invalid trust anchor in my DIRECT Server.
+* Q: I have imported the invalid trust anchor in DIRECT Server & removed the valid Trust anchor of the ETT. I'm sending an email from the ETT, selecting "GOOD_CERT" what is the expected functionality. My DIRECT Server is not rejecting this message, though I have an invalid trust anchor in my DIRECT Server.
 
     * A: The certificate that you are selecting is the “Signing Certificate”. So a GOOD CERT will send a message with a signing certificate that is valid.  The trust anchor, that you have, should dictate whether messages from a particular address is accepted or rejected. If you don’t have the right trust anchor, then the message should be rejected. That is the expected behavior.
 
- * Q: Not sure what I'm missing. I've uploaded the trust cert and the log shows a message sent to the proper address 
+* Q: Not sure what I'm missing. I've uploaded the trust cert and the log shows a message sent to the proper address 
 
 1: SENDING EMAIL WITH MESSAGE DISPOSITION NOTIFICATION HEADER TO sand...@direct....
 2: Email sent Successfully
@@ -91,7 +96,6 @@ could not trust any certificates for recipient H.......@....com
 ## Direct Edge -- SMTP/POP/IMAP ##
 
 * Q: We are testing SMTP Test 8, 14 (Send), per the test in the ETT and following the user guide and it keeps failing.  Do we need to install a certificate for this test?  We also checked our Direct server and it works with the other Direct protocol tests.
- 
 
     * A:  This is a SMTP protocol test, not a DIRECT test.   If you send using Direct to an SMTP endpoint, it will always fail.  A Direct message employs an encryption standard using the certificates published in DNS/LDAP built on the top of SMTP to allow the secure exchange of messages; whereas, plain SMTP does not.
 
@@ -132,7 +136,7 @@ We have already loaded the certificates/trust anchor available here: https://ttp
  at ttpds.sitenv.org:25.  Please add it to your trust store and let us know if this helps. Please
  note these test cases are Edge protocol plain SMTP-STARTTLS (not Direct)
 
- * Q:  Where is the certificate for the Apache James server?
+* Q: Where is the certificate for the Apache James server?
 
     * A: The certificate for Apache James can be found here: 
 https://github.com/siteadmin/ett/blob/resources/certificates/common/james/ttpds.sitenv.org.james-tls.cert
@@ -242,10 +246,8 @@ My question is, do we need to return a RegistryResponse with status urn:oasis:na
 
     * A: Test case 4a and 4b are negative test cases in the sense that the incoming messages are malformed and must be treated appropriately.  The SUT needs to demonstrate that it has detected the abnormality and reacted appropriately (i.e. not accepting the message).  
 
-
 * Q: I haven't figured out how to get ETT to show logs from asynchronous replies for the HISP XDR message tracking tests.
 The fields are: * Endpoint, * Direct From Address, and * Outgoing (ETT --> SUT) Direct From Address
-
 
    * A: Test Case: XDR MT Test 13 
 Notes: The specifications detail how an error should be reported back asynchronously, but do not specify when this method should be used; therefore, it is acceptable for a system to send back a registry response failure synchronously or a message delivery failure asynchronously.
@@ -283,7 +285,7 @@ Awaiting Validation.  Pressing this will bring you to the asynchronous logs.
 * Q: For XDR Test Case 7 why do we not enter a full endpoint?
     * A: The ETT tracks the incoming messages via the Direct Address block; however, in this case, the SUT is supposed to stop the communication before a message is sent because the certificate is bad. Since, the message should not come through, we will not have access to the Direct Address; therefore, the ETT asks for the IP  address and tracks the request through that.   Since, this is happening at the socket level, the full path for an endpoint is not applicable.
 
- * Q: Does anyone know whether it's required to use HTTPS for the sending tests other than 6 &7?
+* Q: Does anyone know whether it's required to use HTTPS for the sending tests other than 6 &7?
 
      * A: HTTPS is required for XDR 6 and 7; however, other XDR tests can be demonstrated using HTTP or HTTPS.
 
@@ -294,7 +296,8 @@ Awaiting Validation.  Pressing this will bring you to the asynchronous logs.
      * A: That functionality is under "Edge Testing" from the ETT main menu, then the "XDR Test Cases" navbar link at the top of the page.
 
 * Q: In order to pass XDR Test Case 1, is it necessary to create XDR requests which include the selected document? Where can these samples be found? 
-    * A: If you navigate to:
+    
+* A: If you navigate to:
  https://ttpedge.sitenv.org/ttp/#/validators, select CCDA R2.1 Validator, then download all files. The samples can be found in the download under: \CDAs\2015-Certification-C-CDA-Test-Data-master\Receiver SUT Test Data.  Alternatively, the file is also at: https://github.com/siteadmin/2015-Certification-C-CDA-Test-Data/tree/master
 
 * Q: Specific tests require the SUT to receive an XDR message, translate it, then send back to the ETT via Direct. The sender address of the outgoing Direct message is supposed to match up with the address that we pre-registered, but the direct:to and direct:from fields in the received XDR message both contain the address testc...@edge.nist.gov.  So, my understanding is that we must implement a workaround to change the sender address on the outgoing side. Is that correct?
@@ -309,7 +312,7 @@ Awaiting Validation.  Pressing this will bring you to the asynchronous logs.
 
     * A: You run MT 19 if you're implementing Message Tracking Using Processed MDN.  You run MT 48 if you're implementing Message Tracking Using "Implementation Guide for Delivery Notification".  
 
- * Q: We have downloaded the keystore from the above site and configured our tomcat server to use it for secure connection; however, no secure connection can be established.  We performed the tests this afternoon, around 1:30pm Central. Our endpoints are as follows:
+* Q: We have downloaded the keystore from the above site and configured our tomcat server to use it for secure connection; however, no secure connection can be established.  We performed the tests this afternoon, around 1:30pm Central. Our endpoints are as follows:
 
 Non-secure: http://ych-qa-mu3.test.yourcareuniverse.net:9280/connex-ett/xdsb/pushDocumentSet
 
@@ -334,7 +337,7 @@ hakeException: Received fatal alert: bad_certificate
 
 It looks like you are using a bad certificate. Please re-download the certificate and re-install it.
 
- * Q: XDR Test 3 (Revieve): We believe we having an issue Receiving the Documents and saving to the EHR.  We have code to check for a document ID which has been sent in the past.  Is there a way we could set the unique document ID in the test so that we can import the files more easily?
+* Q: XDR Test 3 (Revieve): We believe we having an issue Receiving the Documents and saving to the EHR.  We have code to check for a document ID which has been sent in the past.  Is there a way we could set the unique document ID in the test so that we can import the files more easily?
 
   * A: The ETT uses a symbolic ID ("Document01") in the metadata to identify the attached document:
 
@@ -347,21 +350,21 @@ It is incumbent upon the receiving registry in a provide and register transactio
 
 The receiving system must be able to handle symbolic IDs in accordance with the base IHE specifications.
 
- * Q:  What are the differences between tests XDR MT Test 19 and XDR MT Test 48.
+* Q: What are the differences between tests XDR MT Test 19 and XDR MT Test 48.
 
   * A: XDR MT Test 19 is for Message Tracking Using Processed MDN.  XDR MT Test 48 is for Message Tracking Using "Implementation Guide for Delivery Notification". 
 
- * Q: ETT is not succeeding for us on XDR Test 8, though we seem to be able to perform mutual SSL with the provided client certificate using OpenSSL. XDR Test 8 is not giving us much information about why it is failing.  I suspect ETT is not trusting our server certificate. We have had issues before with certain systems not including GoDaddy's intermediate certificate authority, resulting in an incomplete certificate chain. 
+* Q: ETT is not succeeding for us on XDR Test 8, though we seem to be able to perform mutual SSL with the provided client certificate using OpenSSL. XDR Test 8 is not giving us much information about why it is failing.  I suspect ETT is not trusting our server certificate. We have had issues before with certain systems not including GoDaddy's intermediate certificate authority, resulting in an incomplete certificate chain. 
 
   * A: The certificate provided for the XDR transactions needs to be used in both sides of the mutual TLS connection (it's loaded into our keystore and your keystore or equivalent).  We don't look for your server certificate, the toolkit is already loaded with the provided, self-signed cert.
 
- * Q: In the XDR test 8 for mutual TLS, the following test step is used:
+* Q: In the XDR test 8 for mutual TLS, the following test step is used:
 “Verifies the ability of the receiving system to complete a mutual TLS handshake before data is sent across. Certificates for this test can be downloaded from the link at the top of this page. As this is a socket-level test, the full endpoint is not necessary and only hostname and port are to be entered below”.  
 Where can the referenced certs be downloaded from?
 
   * A: There is a download link above the “Your System as: Sender” with light blue text, “Click to download TLS Certificates”.
 
- * Q: XDR MT Test 30 includes a Direct To Address field, which is only used for async responses in other tests. However, my understanding is that this test is only checking that the SUT can handle the X-DIRECT-FINAL-DESTINATION-DELIVERY header, not that the resulting delivery notification is valid. Am I correct? If so, what is the purpose of the Direct To Address field?
+* Q: XDR MT Test 30 includes a Direct To Address field, which is only used for async responses in other tests. However, my understanding is that this test is only checking that the SUT can handle the X-DIRECT-FINAL-DESTINATION-DELIVERY header, not that the resulting delivery notification is valid. Am I correct? If so, what is the purpose of the Direct To Address field?
 
   * A:  The X-DIRECT-FINAL-DESTINATION-DELIVERY header is what is checked for this test case.
 
@@ -370,7 +373,7 @@ Where can the referenced certs be downloaded from?
     The "Outgoing (ETT --> SUT) Direct From Address" refers to the value that we place in the <direct:from> element in   all outgoing messages from ETT to the SUT.   This may be optional for your system.
 
 
- * Q: Is there a sample you can provided for XDR MT TEST 30 so show what the header should look like? 
+* Q: Is there a sample you can provided for XDR MT TEST 30 so show what the header should look like? 
 
   * A: The soap body could itself be inspected from the "Log" section of the test by clicking the "Waiting for Validation" or "Logs" button after running the test.. Please let us know if this is not what you are looking for.
 
@@ -385,13 +388,11 @@ Where can the referenced certs be downloaded from?
 
   "The proctor will read the logs for the synchronous communication or the asynchronous communication for an appropriate response. This test is part of the Implementation Guide for Delivery Notification test suite"
 
-
- * Q: Please confirm my understanding. The ETT for XDR MT TEST 30 sends a a VALID delivery notifications request to the system under test in the following format.  The system under test then sends a Direct message based on the VALID delivery notifications request. If I am correct then is the format above that you sent me the complete VALID delivery notifications request? We are trying to give vendors a sample of what the VALID delivery notifications request looks like.
+* Q: Please confirm my understanding. The ETT for XDR MT TEST 30 sends a a VALID delivery notifications request to the system under test in the following format.  The system under test then sends a Direct message based on the VALID delivery notifications request. If I am correct then is the format above that you sent me the complete VALID delivery notifications request? We are trying to give vendors a sample of what the VALID delivery notifications request looks like.
 
   * A: Yes, that is correct; the format is same - however the multi-part identifier and other ids and direct:from/to elements will differ based on the session.
 
-
- * Q: The vendor does not understand XDR MT TEST 30, and I am not 100% sure of what role the Test Proctor has in the verification process. This is the message flow chart from page 11 of the IG for Delivery Notification. So...
+* Q: The vendor does not understand XDR MT TEST 30, and I am not 100% sure of what role the Test Proctor has in the verification process. This is the message flow chart from page 11 of the IG for Delivery Notification. So...
 
 1. The ETT acts as the Receiving STA because the ETT sends a VALID delivery notifications request?
 
@@ -418,7 +419,7 @@ For XDR MT TEST 38, you are right - ETT acts as a sending Edge by requesting the
 
   * A: SUT is copying the notification from ETT received through Direct SMTP back to ETT - but now using XDR (Edge).
 
- * Q: Where is the XDR SAML validation in the ETT?
+* Q: Where is the XDR SAML validation in the ETT?
 
   * A: It is available in the XDR Validator in the Message Validators section:
 
@@ -480,7 +481,6 @@ b.     In your case you would select “Sender”
 The above sequence is what you would use to validate the C-CDA files you generated using the test data.
  
 If you want to validate files generated by your system without using the test data provided then you can proceed to Step 3 and select “CCDA_IG_Only” or “CCDA_IG_Plus_Vocab” options and then upload and validate. This is to help vendors prepare their systems however certification procedures require the use of the provided test data unless you work with the ATLs to file for deviations to the test data.
-
 
 * Q: Can multiple organizations be included as information recipients within the <information Recipient> element?
 
@@ -545,7 +545,7 @@ Since the translation elements are having a conformance statement of “MAY” a
 
 ## Other ##
 
-* Q; Question: In our implementation and definition of our Edge system and our HISP, we are not able to use the ETT as our HISP to connect to our Edge system.  (This reference from the Federal Register’s published Final Rule supports our implementation: https://www.federalregister.gov/d/2015-25597/p-1114. Relevant text in the screenshot below).
+* Q: Question: In our implementation and definition of our Edge system and our HISP, we are not able to use the ETT as our HISP to connect to our Edge system.  (This reference from the Federal Register’s published Final Rule supports our implementation: https://www.federalregister.gov/d/2015-25597/p-1114. Relevant text in the screenshot below).
 
 For XDR Test 5, the ETT "More Info" link says:
 
@@ -582,7 +582,6 @@ https://github.com/siteadmin/ett/releases
 * Q: Now that the ETT has transitioned to hosting by SITE what inbound IPs and Ports are utilized?
 
     * A: The port configurations remain the same, and the information regarding the URLs/certificates/endpoints are in this ONC announcement below - https://groups.google.com/d/msg/edge-test-tool/MZBY5UPsOPE/1RJkv-n8AwAJ
-
 
 * Q: Are there online tutorials to use for the Edge Testing Tool?
 
