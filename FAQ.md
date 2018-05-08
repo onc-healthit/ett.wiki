@@ -44,7 +44,7 @@ The document metadata is separate from the signing of the Direct message.
      2. Another that some people have used:
      https://sitenv.org/c-cda-validator
 
-    * A: The backend is the same; it’s simply a different UI.
+    * A: The backend is the same; it’s simply a different interface.
 
 * Q: In the Direct section of the ETT, sending a direct message to the system under test results in a validation result for the MDNs the SUT produces. I don't believe this case should be sending validation results at all since the testing is around the certificates rather than the MDNs. It looks like the MDNs are being validated as direct messages whether or not the MDN is wrapped. The ETT also seems to be fine with the MDNs in test cases 39, 40 and 41. Should we be receiving validation results for our MDNs in this case? 
 
@@ -97,13 +97,13 @@ could not trust any certificates for recipient H.......@....com
 
 * Q: We are testing SMTP Test 8, 14 (Send), per the test in the ETT and following the user guide and it keeps failing.  Do we need to install a certificate for this test?  We also checked our Direct server and it works with the other Direct protocol tests.
 
-    * A:  This is a SMTP protocol test, not a DIRECT test.   If you send using Direct to an SMTP endpoint, it will always fail.  A Direct message employs an encryption standard using the certificates published in DNS/LDAP built on the top of SMTP to allow the secure exchange of messages; whereas, plain SMTP does not.
+    * A: This is a SMTP protocol test, not a DIRECT test.   If you send using Direct to an SMTP endpoint, it will always fail.  A Direct message employs an encryption standard using the certificates published in DNS/LDAP built on the top of SMTP to allow the secure exchange of messages; whereas, plain SMTP does not.
 
 * Q: The Edge test case SMTP 18 states, the SUT needs to connect to the ETT SMTP server using the credentials vendor...@ttpds.sitenv.org / vendortesting123 and send an email to wellf...@ttpedge.sitenv.org".
 
 Is the ETT SMTP server ttpds.siteenv.org?
 
-    * A:  Yes, ttpds.sitenv.org is the SMTP ETT server.
+    * A: Yes, ttpds.sitenv.org is the SMTP ETT server.
 
 * Q: SMTP MT Test 1 (Message to Bad Address); I am responding with a DSN rather than an MDN. I am using SMTP for both sending and receiving.  I am not using IMAP or POP at this time. Is that acceptable?  If not, why not? 
 
@@ -132,7 +132,7 @@ After the above step enter the SUT information (hostname, vendor email address, 
 We are having the same issue with noaddressfailure9-plain@dnsops.ttpedge.sitenv.org from Test 18.
 We have already loaded the certificates/trust anchor available here: https://ttpedge.sitenv.org/ttp/#/direct
 
-  * A: This is the self-signed server certificate that is used by the James server
+    * A: This is the self-signed server certificate that is used by the James server
  at ttpds.sitenv.org:25.  Please add it to your trust store and let us know if this helps. Please
  note these test cases are Edge protocol plain SMTP-STARTTLS (not Direct)
 
@@ -152,14 +152,14 @@ The James Certificate is used to encrypt the communication with SMTP/POP/IMAP pr
 
 * Q: The end point I've been testing with is the following: https://vs-... I also just tried running the XDR Validator, and seem to be running into errors there as well.
 
- * A: Please ensure you have installed the certificates needed for testing.  The Direct certificates can be found on the Direct Home page (https://ttpedge.sitenv.org/ttp/#/direct) and the XDR certificates can be found on the Edge XDR Page (https://ttpedge.sitenv.org/ttp/#/edge/xdr).
+    * A: Please ensure you have installed the certificates needed for testing.  The Direct certificates can be found on the Direct Home page (https://ttpedge.sitenv.org/ttp/#/direct) and the XDR certificates can be found on the Edge XDR Page (https://ttpedge.sitenv.org/ttp/#/edge/xdr).
 
 * Q: I ran XDR 5 with his endpoint and I see this error in the logs. 
 Caused by: { code:"500" extendedCode:"0" reason:"XdsInternal error 
 SOAP Fault: com.ctc.wstx.exc.WstxParsingException: Undeclared namespace 
 prefix "soapenv"  at [row,col {unknown-source}]: [1,158]" reasonPhrase:"Internal Server Error" }
 
- * A: expand on the error message, the requirement that the format (Simple SOAP vs MTOM) be the same is specified in IHE ITI Technical Framework, Volume 2, Appendix V: V.8.1 Simple SOAP vs MTOM, "Both the request and the response messages shall use the same encoding."
+    * A: expand on the error message, the requirement that the format (Simple SOAP vs MTOM) be the same is specified in IHE ITI Technical Framework, Volume 2, Appendix V: V.8.1 Simple SOAP vs MTOM, "Both the request and the response messages shall use the same encoding."
 
 More readable descriptions and the background behind this requirement can be found:
 
@@ -172,7 +172,7 @@ Most web service packages/libraries (such as Apache Axis2, etc) will make this s
 
 * Q: What are the XDR, Direct From Address, email endpoints?
 
- * A: The endpoints can be found at: https://github.com/siteadmin/ett/wiki/XDR-Endpoints
+    * A: The endpoints can be found at: https://github.com/siteadmin/ett/wiki/XDR-Endpoints
 
 The XDR MT Tests use these endpoints for destination:
 MT 13: badaddress@gfail.com
@@ -205,7 +205,7 @@ There are a few threads in the google group that you can use for reference.
 
 * Q: Can you confirm that XDR MT Test 50a and XDR MT Test 50b require us to send 1 message with multiple intended recipients?  We assume this is the approach vs. 1 message with 1 intended recipient to differentiate it from test XDR MT Test 20a and XDR MT Test 20b (positive and negative MDNs).  These tests, XDR MT Test 20a and XDR MT Test 20b, appear to be redundant with regard to tests XDR MT Test 50a and XDR MT Test 50b.
 
- * A: The tests, XDR MT 50a and XDR MT Test 50b weren’t designed for multiple recipients, each test requires an individual endpoint for testing.  The intention of the XDR MT Test 50 a and XDR MT Test 50 b are to demonstrate the rigor of the SUT by sending to several recipients.  The Test Procedure directs the SUT to send to one recipient using tests XDR MT Test 20 a and XDR MT Test 20 b, then to multiple recipients using XDR MT Test 50 a and XDR MT Test 50b. 
+    * A: The tests, XDR MT 50a and XDR MT Test 50b weren’t designed for multiple recipients, each test requires an individual endpoint for testing.  The intention of the XDR MT Test 50 a and XDR MT Test 50 b are to demonstrate the rigor of the SUT by sending to several recipients.  The Test Procedure directs the SUT to send to one recipient using tests XDR MT Test 20 a and XDR MT Test 20 b, then to multiple recipients using XDR MT Test 50 a and XDR MT Test 50b. 
  
 Note: The test script does not direct the SUT to test sending to several recipients at the same time; understanding the confusion, it is asking the SUT to send to multiple valid recipients. 
 
@@ -214,23 +214,28 @@ Note: The test script does not direct the SUT to test sending to several recipie
 
 
 * Q: To deliver disposition statuses asynchronously for XDR transmissions, is it expected that first a ResponseStatusType:Success is included by default in the synchronous reply or should it be omitted entirely?
-  * A: Based on the underlying XDR work-flow,  ResponseStatusType of Success would be expected to be sent back. 
+
+    * A: Based on the underlying XDR work-flow,  ResponseStatusType of Success would be expected to be sent back. 
 
 * Q: To which endpoint should XDR MDN’s be sent?
-  * A: The endpoint for each test case should be listed in the UI for each individual test case. 
+
+    * A: The endpoint for each test case should be listed in the UI for each individual test case. 
 
 * Q: What is a sample xml for an XDR MDN that includes both envelope and body?
-  * A: An example of the overall XDR package is available here: 
+
+    * A: An example of the overall XDR package is available here: 
 http://wiki.ihe.net/index.php/XDS.b_Implementation#Example_Provide_and_Register_Document_Set-b_transaction 
 Instead of sending a document as they have in the example,  the message disposition would be sent as defined in section 1.5.2.1.1 of this document (which includes an example): 
 https://www.healthit.gov/sites/default/files/implementationguidefordirectedgeprotocolsv1_1.pdf 
 
-* Q: When testing XDR sending, the user must click “RUN” on the tool (to generate the endpoint) and then send a message.   When testing SMTP sending, it’s the opposite. The user must send the message and then click “RUN.”   This inconsistency makes use of the tool more challenging. 
-  * A: This difference in the workflows is an artifact of the underlying technologies and unfortunately not something that would be easy to change on our UI.   For XDR, the endpoints must be established ahead of time or else the systems wouldn't know where to send messages.  The Direct From address must be known so that the message can be properly routed within the ETT to the correct test instance while the test case is running.  The ETT and Toolkit are an active part of this communication.  The ETT must be primed BEFORE the communication takes place. 
+* Q: When testing XDR sending, the user must click “RUN” on the tool (to generate the endpoint) and then send a message.   When testing SMTP sending, it’s the opposite. The user must send the message and then click “RUN.”   This inconsistency makes use of the tool more challenging.
+
+    * A: This difference in the workflows is an artifact of the underlying technologies and unfortunately not something that would be easy to change on our UI.   For XDR, the endpoints must be established ahead of time or else the systems wouldn't know where to send messages.  The Direct From address must be known so that the message can be properly routed within the ETT to the correct test instance while the test case is running.  The ETT and Toolkit are an active part of this communication.  The ETT must be primed BEFORE the communication takes place. 
 For SMTP, the ETT only becomes involved after the mail has been sent and is sitting in a mailbox.  The SMTP communication/commands must be completed before ETT can check, or else there is nothing for ETT to find.  The ETT can only step in AFTER the SMTP communication akes place. 
 The underlying protocols themselves have different workflows. 
 
 * Q: I have sent my XDR message to the endpoint and receive a Registry Response.  However, the ETT never moves past the Pending Refresh button no matter how many times I press it.  How do I move forward?
+
     * A: Verify that your XDR message contains the Direct Address Block and that Block is completely filled out and matches what was entered into the Test Case UI.  The ETT uses the Direct Address block to route the messages; so if the values do not match, they will not be forwarded to the correct module within ETT.
 
 * Q: I used WCF to implement the XDR recipient web service. When testing XDR Test Case 4a and 4b, the process pipeline created CommunicationException and returned 400 server error to ETT before my codes get control. Here is the message from the ETT log:
@@ -249,7 +254,7 @@ My question is, do we need to return a RegistryResponse with status urn:oasis:na
 * Q: I haven't figured out how to get ETT to show logs from asynchronous replies for the HISP XDR message tracking tests.
 The fields are: * Endpoint, * Direct From Address, and * Outgoing (ETT --> SUT) Direct From Address
 
-   * A: Test Case: XDR MT Test 13 
+    * A: Test Case: XDR MT Test 13 
 Notes: The specifications detail how an error should be reported back asynchronously, but do not specify when this method should be used; therefore, it is acceptable for a system to send back a registry response failure synchronously or a message delivery failure asynchronously.
 
 ETT Action: The ETT will send a message to the SUT where the final address is non-existent.
@@ -283,21 +288,22 @@ Refresh.  If the message has been found, this button will turn to
 Awaiting Validation.  Pressing this will bring you to the asynchronous logs.
 
 * Q: For XDR Test Case 7 why do we not enter a full endpoint?
+
     * A: The ETT tracks the incoming messages via the Direct Address block; however, in this case, the SUT is supposed to stop the communication before a message is sent because the certificate is bad. Since, the message should not come through, we will not have access to the Direct Address; therefore, the ETT asks for the IP  address and tracks the request through that.   Since, this is happening at the socket level, the full path for an endpoint is not applicable.
 
 * Q: Does anyone know whether it's required to use HTTPS for the sending tests other than 6 &7?
 
-     * A: HTTPS is required for XDR 6 and 7; however, other XDR tests can be demonstrated using HTTP or HTTPS.
+    * A: HTTPS is required for XDR 6 and 7; however, other XDR tests can be demonstrated using HTTP or HTTPS.
 
 * Q: Where is the functionality in the ETT for testing the two requirements listed below referenced in the test procedure (https://www.healthit.gov/sites/default/files/170_315h2_Direct_Project_Edge_Protocol_and_XDRXDM_v1_2.pdf)?
   - "170.315(h)(2)(i)(B) Send Using SOAP + XDR"
   - "170.315(h)(2)(i)(B) Receive Using SOAP + XDR"
 
-     * A: That functionality is under "Edge Testing" from the ETT main menu, then the "XDR Test Cases" navbar link at the top of the page.
+    * A: That functionality is under "Edge Testing" from the ETT main menu, then the "XDR Test Cases" navbar link at the top of the page.
 
 * Q: In order to pass XDR Test Case 1, is it necessary to create XDR requests which include the selected document? Where can these samples be found? 
     
-* A: If you navigate to:
+    * A: If you navigate to:
  https://ttpedge.sitenv.org/ttp/#/validators, select CCDA R2.1 Validator, then download all files. The samples can be found in the download under: \CDAs\2015-Certification-C-CDA-Test-Data-master\Receiver SUT Test Data.  Alternatively, the file is also at: https://github.com/siteadmin/2015-Certification-C-CDA-Test-Data/tree/master
 
 * Q: Specific tests require the SUT to receive an XDR message, translate it, then send back to the ETT via Direct. The sender address of the outgoing Direct message is supposed to match up with the address that we pre-registered, but the direct:to and direct:from fields in the received XDR message both contain the address testc...@edge.nist.gov.  So, my understanding is that we must implement a workaround to change the sender address on the outgoing side. Is that correct?
@@ -339,7 +345,7 @@ It looks like you are using a bad certificate. Please re-download the certificat
 
 * Q: XDR Test 3 (Revieve): We believe we having an issue Receiving the Documents and saving to the EHR.  We have code to check for a document ID which has been sent in the past.  Is there a way we could set the unique document ID in the test so that we can import the files more easily?
 
-  * A: The ETT uses a symbolic ID ("Document01") in the metadata to identify the attached document:
+    * A: The ETT uses a symbolic ID ("Document01") in the metadata to identify the attached document:
 
 <rim:ExtrinsicObject id="Document01" mimeType="text/xml" 
 objectType="urn:uuid:7edca82f-054d-47f2-a032-9b2a5b5186c1">
@@ -352,21 +358,21 @@ The receiving system must be able to handle symbolic IDs in accordance with the 
 
 * Q: What are the differences between tests XDR MT Test 19 and XDR MT Test 48.
 
-  * A: XDR MT Test 19 is for Message Tracking Using Processed MDN.  XDR MT Test 48 is for Message Tracking Using "Implementation Guide for Delivery Notification". 
+    * A: XDR MT Test 19 is for Message Tracking Using Processed MDN.  XDR MT Test 48 is for Message Tracking Using "Implementation Guide for Delivery Notification". 
 
 * Q: ETT is not succeeding for us on XDR Test 8, though we seem to be able to perform mutual SSL with the provided client certificate using OpenSSL. XDR Test 8 is not giving us much information about why it is failing.  I suspect ETT is not trusting our server certificate. We have had issues before with certain systems not including GoDaddy's intermediate certificate authority, resulting in an incomplete certificate chain. 
 
-  * A: The certificate provided for the XDR transactions needs to be used in both sides of the mutual TLS connection (it's loaded into our keystore and your keystore or equivalent).  We don't look for your server certificate, the toolkit is already loaded with the provided, self-signed cert.
+    * A: The certificate provided for the XDR transactions needs to be used in both sides of the mutual TLS connection (it's loaded into our keystore and your keystore or equivalent).  We don't look for your server certificate, the toolkit is already loaded with the provided, self-signed cert.
 
 * Q: In the XDR test 8 for mutual TLS, the following test step is used:
 “Verifies the ability of the receiving system to complete a mutual TLS handshake before data is sent across. Certificates for this test can be downloaded from the link at the top of this page. As this is a socket-level test, the full endpoint is not necessary and only hostname and port are to be entered below”.  
 Where can the referenced certs be downloaded from?
 
-  * A: There is a download link above the “Your System as: Sender” with light blue text, “Click to download TLS Certificates”.
+    * A: There is a download link above the “Your System as: Sender” with light blue text, “Click to download TLS Certificates”.
 
-* Q: XDR MT Test 30 includes a Direct To Address field, which is only used for async responses in other tests. However, my understanding is that this test is only checking that the SUT can handle the X-DIRECT-FINAL-DESTINATION-DELIVERY header, not that the resulting delivery notification is valid. Am I correct? If so, what is the purpose of the Direct To Address field?
+* Q: XDR MT Test 30 includes a Direct To Address field, which is only used for async responses in other tests. However, my understanding is that this test is only checking that the SUT can handle the X-DIRECT-FINAL-DESTINATION-DELIVERY header, not that the resulting delivery notification is valid. Am I correct? If so, what is the purpose of the Direct To Address field?    
 
-  * A:  The X-DIRECT-FINAL-DESTINATION-DELIVERY header is what is checked for this test case.
+    * A: The X-DIRECT-FINAL-DESTINATION-DELIVERY header is what is checked for this test case.
 
   The “DIRECT To:” is the direct address that is responded to and is registered/mapped in the Direct portion of the ETT.
 
@@ -375,7 +381,7 @@ Where can the referenced certs be downloaded from?
 
 * Q: Is there a sample you can provided for XDR MT TEST 30 so show what the header should look like? 
 
-  * A: The soap body could itself be inspected from the "Log" section of the test by clicking the "Waiting for Validation" or "Logs" button after running the test.. Please let us know if this is not what you are looking for.
+    * A: The soap body could itself be inspected from the "Log" section of the test by clicking the "Waiting for Validation" or "Logs" button after running the test.. Please let us know if this is not what you are looking for.
 
   Of particular interest is this part
 
@@ -390,7 +396,7 @@ Where can the referenced certs be downloaded from?
 
 * Q: Please confirm my understanding. The ETT for XDR MT TEST 30 sends a a VALID delivery notifications request to the system under test in the following format.  The system under test then sends a Direct message based on the VALID delivery notifications request. If I am correct then is the format above that you sent me the complete VALID delivery notifications request? We are trying to give vendors a sample of what the VALID delivery notifications request looks like.
 
-  * A: Yes, that is correct; the format is same - however the multi-part identifier and other ids and direct:from/to elements will differ based on the session.
+    * A: Yes, that is correct; the format is same - however the multi-part identifier and other ids and direct:from/to elements will differ based on the session.
 
 * Q: The vendor does not understand XDR MT TEST 30, and I am not 100% sure of what role the Test Proctor has in the verification process. This is the message flow chart from page 11 of the IG for Delivery Notification. So...
 
@@ -400,7 +406,7 @@ Where can the referenced certs be downloaded from?
 
 If this is correct then what format of the success notification is the ETT looking for? And, what verification does the proctor do since it seems that some verification is done automatically by the ETT, and other verification seems like it is visual inspection by the proctor.
 
-  * A: The complete positive delivery notification flow described is being tested in XDR MT TEST 38 (and in these cases, ETT only shows the logs and no automatic verification is being done, the proctor has to accept/reject based on visual inspection as per examples in the IG for Direct-Edge 1.5.2.1.1.)
+    * A: The complete positive delivery notification flow described is being tested in XDR MT TEST 38 (and in these cases, ETT only shows the logs and no automatic verification is being done, the proctor has to accept/reject based on visual inspection as per examples in the IG for Direct-Edge 1.5.2.1.1.)
 
 However, XDR MT TEST 30 tests only a part of it, namely that the XDR well formed header is being processed by SUT - this can be demonstrated by showing the SUT logs.  Similarly XDR MT TEST 31 can be demonstrated by the SUT log message of an error in the malformed field. Technically speaking XDR MT TEST 38 subsumes XDR MT TEST 30.
 
@@ -417,11 +423,11 @@ For XDR MT TEST 38, you are right - ETT acts as a sending Edge by requesting the
 
 "For XDR MT TEST 38, you are right - ETT acts as a sending Edge by requesting the Delivery Notification through the header. And SUT is expected to receive this valid notification and send it back to the ETT (acting as the Edge XDR)"
 
-  * A: SUT is copying the notification from ETT received through Direct SMTP back to ETT - but now using XDR (Edge).
+    * A: SUT is copying the notification from ETT received through Direct SMTP back to ETT - but now using XDR (Edge).
 
 * Q: Where is the XDR SAML validation in the ETT?
 
-  * A: It is available in the XDR Validator in the Message Validators section:
+    * A: It is available in the XDR Validator in the Message Validators section:
 
   https://ttpedge.sitenv.org/ttp/#/validators/xdr
 
@@ -429,7 +435,7 @@ For XDR MT TEST 38, you are right - ETT acts as a sending Edge by requesting the
 
 * Q: The HTTPS XDR test endpoints aren't working properly, specifically XDR Tests 3 & 5.
 
-    * A. Please ensure you have downloaded the certificates and installed them.  The certificates can be found at the top of each test section, beneath the ribbon bar and above the button "Your System as: Sender".  Look for, "Click to download XDR TLS certificates".
+    * A: Please ensure you have downloaded the certificates and installed them.  The certificates can be found at the top of each test section, beneath the ribbon bar and above the button "Your System as: Sender".  Look for, "Click to download XDR TLS certificates".
 
  - Here are some examples for XDR:
 http://wiki.ihe.net/index.php/XDS.b_Implementation#Example_Provide_and_Register_Document_Set-b_transaction_.28with_full_metadata.29
@@ -456,7 +462,7 @@ It works with the sample found on ftp://ftp.ihe.net/Connectathon/samples/ITI-pro
 I've tried with different compressing algorithm like 'Deflate', 'Deflate64', 'LZMA', 'PPMd', 'BZIP2', but none of them works. If you try with those kind of algorithm, you will see java exceptions of the validator saying 'not supported algorithm...'
 So my question now is how to compress files to create a valid XDM-Zip?
 
-    * A. Tested working solutions are:
+    * A: Tested working solutions are:
 
 * Using of 7-Zip (17.00 beta) -> But you have to set the 'relative path' again in the GUI.
 * Using of MacOS X line command, navigate to the folder that contains all XDM-files and use 'zip -r <archiveName> *'
@@ -468,7 +474,7 @@ The IHE specification states to use the ZIP format, not the RAR format for compr
 
 * Q: How do you use the C-CDA 2.1 Validator?
 
-    * A:   1.     Using the C-CDA Validator 2.1, Step 1 is to select whether you are performing a Sender specific test or Receiver Specific test (Select Sender / Receiver). 
+    * A: 1.     Using the C-CDA Validator 2.1, Step 1 is to select whether you are performing a Sender specific test or Receiver Specific test (Select Sender / Receiver). 
 a.     The above choice will make what appears when you click the “Select Document “ to change based on the SUT role.
 b.     In your case you would select “Sender” 
 2.     Then you would select the criteria first and for each criteria that you select you may have one or more PDF files.
@@ -485,7 +491,6 @@ If you want to validate files generated by your system without using the test da
 * Q: Can multiple organizations be included as information recipients within the <information Recipient> element?
 
     * A: CDA allows for 0..* information Recipients.  You should include more than one informationRecipient if you’d like to send information to multiple organizations.
-
 
 * Q: How can CCDA xml files for interoperability modules be created to include multiple races and ethnicities?
 
@@ -561,7 +566,7 @@ Because that is not a domain that we manage, our system is rejecting the XDR mes
 
 * Q: Is it safe to send Protected Health Information (PHI) to NIST tooling?
 
-    * A: No.  Never send Protected Health Information (PHI) to the ETT server.  If necessary, local copies of our tooling can be downloaded and installed.  DO NOT send live data to the tool on our website, there is no protection for PHI/PII.
+    * A: No! Never send Protected Health Information (PHI) to the ETT server.  If necessary, local copies of our tooling can be downloaded and installed.  DO NOT send live data to the tool on our website, there is no protection for PHI/PII.
 
 * Q: How do we differentiate between a PRN medication and a Daily once frequency medication?
 
@@ -610,17 +615,17 @@ https://www.healthit.gov/sites/default/files/implementationguidefordirectedgepro
 
    * Questions regarding the Certification Program should be addressed via email to: ONC.Certification@hhs.gov.  You will also discover information at this link: https://www.healthit.gov/policy-researchers-implementers/2015-edition-test-method
 
-* Q: Attached is an Edge sample file with UNKNOWN for patient race and ethnicity. I have tried but could not find UNKNOWN any where in OMB/CDC race and ethnicity value set codes.  I have tried several ways, but it is giving data validation error. Plea guide from where i can find code for  UNKNOWN  race and ethnicity. Is there issue in sample file data ??
-8 
-   * A:  Please refer to the C-CDA IG for the appropriate value sets and the codes for Unknown.
+* Q: Attached is an Edge sample file with UNKNOWN for patient race and ethnicity. I have tried but could not find UNKNOWN any where in OMB/CDC race and ethnicity value set codes.  I have tried several ways, but it is giving data validation error. Please guide us from where i can find code for  UNKNOWN  race and ethnicity. Is there issue in sample file data ??
+
+    * A: Please refer to the C-CDA IG for the appropriate value sets and the codes for Unknown.
 
 * Q: What is the process for configuring a SUT for Mutual TLS Authentication? I understand that the SUT can download the cert from the ETT for it to trust the tool. How does the ETT trust the SUT?
 
-   * A:  That same cert will need to be loaded into the SUT as well.  The same cert is used for both sides of the mutual TLS connection.
+    * A: That same cert will need to be loaded into the SUT as well.  The same cert is used for both sides of the mutual TLS connection.
 
 * Q: Do HTTPS end points work, it isn’t working for us.  
 
-   * A:  Vendors need to be aware of the following when using HTTPS endpoints.
+    * A: Vendors need to be aware of the following when using HTTPS endpoints.
 1.	SUT has to import the ETT published certificates to use for Mutual TLS.
 2.	They need to provide these certs in the Mutual TLS handshake when using HTTPS.
 3.	Sometimes when using the ETT certs, vendors encounter exceptions. 
@@ -674,21 +679,22 @@ https://groups.google.com/d/msgid/edge-test-tool/068f7a3c-365b-4a30-bc86-d1a6eb7
 
 * Q: Does ETT has added the following accredited trust bundle into the testing system?
 
-   * A:  The public certificate and trust anchors used by TTP/ETT are available here: <https://ttpedge.sitenv.org/ttp/#/direct>
+    * A: The public certificate and trust anchors used by TTP/ETT are available here: <https://ttpedge.sitenv.org/ttp/#/direct>
 
 * Q: From what I understood from the documentation, for successful execution of the test procedures for 170.315(h)(1),  the direct mail server does not require STARTTLS. Can your ensure that my understanding is correct?
 
-  * A:  Yes, the Direct transport does not make use of STARTTLS; while, the mail-based Edge protocols do use STARTTLS.
+    * A: Yes, the Direct transport does not make use of STARTTLS; while, the mail-based Edge protocols do use STARTTLS.
 
 * Q: Where can ATLs download the latest release of the ETT for local installation? Today (September 28th) the NIST hosted tool (https://ttpedge.sitenv.org/ttp/#/home) and the release notes (https://ttpedge.sitenv.org/ttp/#/edge/releaseNotes) report the current version is 1.1.0.
 
 The latest version of the JAR file found at the Bit Bucket downloads link is ett.1.0.19.jar (https://bitbucket.org/jperugini/ett/downloads?tab=downloads), which has a release date of June 24th, 3 months prior to the date of the current release.
 
-  * A:  The current release packages are available here: 
+    * A: The current release packages are available here: 
 https://github.com/siteadmin/ett/releases
 
 * Q: Does the ETT require the same unique message ID when the message is sent to multiple recipients, or is it acceptable to have different message IDs for each recipient?
-  * A:  Message IDs must be unique.
+
+    * A: Message IDs must be unique.
 
 ## Helpful Items ##
  - A good "cheat-sheet" resource for XD* metadata is available at: 
@@ -710,6 +716,6 @@ A table showing the difference in optionality between the different XD* metadata
 
 * Q: How do I check the SHA value of a message digest.
 
-  * A:  You can use the Linux command 'sha1sum': ...IHE_XDM/SUBSET01$ sha1sum DOCUMEN.XML
+    * A: You can use the Linux command 'sha1sum': ...IHE_XDM/SUBSET01$ sha1sum DOCUMEN.XML
 986f71360224a1bec649d9e49e91e51bce29de07  DOCUMEN.XML
 An alternative, using a MS-Windows OS, right-click on the Document file and select 'Calculate Digest'.  Selecting 'Properties' will also display the file size.
