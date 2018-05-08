@@ -474,15 +474,15 @@ The IHE specification states to use the ZIP format, not the RAR format for compr
 
 * Q: How do you use the C-CDA 2.1 Validator?
 
-    * A: 1.     Using the C-CDA Validator 2.1, Step 1 is to select whether you are performing a Sender specific test or Receiver Specific test (Select Sender / Receiver). 
-a.     The above choice will make what appears when you click the “Select Document “ to change based on the SUT role.
-b.     In your case you would select “Sender” 
-2.     Then you would select the criteria first and for each criteria that you select you may have one or more PDF files.
-3.     You would download the PDF file, 
-4.     Enter the test data provided into your SUT instance.
-5.     Generate a C-CDA document. (This is C-CDA Validator Step 2)
-6.     Then in the C-CDA Validator Step 3, you have to select  the Criteria and the PDF file which you used to generate the C-CDA.
-7.     Then upload the C-CDA file that you generated in C-CDA Validator Step 4 and then validate.
+    * A: 1. Using the C-CDA Validator 2.1, Step 1 is to select whether you are performing a Sender specific test or Receiver Specific test (Select Sender / Receiver). 
+a. The above choice will make what appears when you click the “Select Document “ to change based on the SUT role.
+b. In your case you would select “Sender” 
+2. Then you would select the criteria first and for each criteria that you select you may have one or more PDF files.
+3. You would download the PDF file, 
+4. Enter the test data provided into your SUT instance.
+5. Generate a C-CDA document. (This is C-CDA Validator Step 2)
+6. Then in the C-CDA Validator Step 3, you have to select  the Criteria and the PDF file which you used to generate the C-CDA.
+7. Then upload the C-CDA file that you generated in C-CDA Validator Step 4 and then validate.
  
 The above sequence is what you would use to validate the C-CDA files you generated using the test data.
  
