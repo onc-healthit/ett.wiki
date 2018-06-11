@@ -718,3 +718,12 @@ A table showing the difference in optionality between the different XD* metadata
     * A: You can use the Linux command 'sha1sum': ...IHE_XDM/SUBSET01$ sha1sum DOCUMEN.XML
 986f71360224a1bec649d9e49e91e51bce29de07  DOCUMEN.XML
 An alternative, using a MS-Windows OS, right-click on the Document file and select 'Calculate Digest'.  Selecting 'Properties' will also display the file size.
+
+* Q: My system supports direct messaging and SMTP. Is there any information out there on how to add XDR and XDM support?
+
+    * A: XDR is defined as ITI-41: Provide and Register Document Set-b.  This can be found in Section 3.41 in Vol 2 of the IHE ITI Technical Framework: <http://ihe.net/uploadedFiles/Documents/ITI/IHE_ITI_TF_Vol2b.pdf>
+
+XDM is defined as ITI-32: Distribute Document Set on Media.  This can be found in section 3.32 of the same document.
+
+A Google Group for implementators of these specifications can be found
+here: <https://groups.google.com/forum/#!forum/ihe-xds-implementors>.
