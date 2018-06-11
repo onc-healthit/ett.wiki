@@ -723,7 +723,7 @@ An alternative, using a MS-Windows OS, right-click on the Document file and sele
 
     * A: XDR is defined as ITI-41: Provide and Register Document Set-b.  This can be found in Section 3.41 in Vol 2 of the IHE ITI Technical Framework: <http://ihe.net/uploadedFiles/Documents/ITI/IHE_ITI_TF_Vol2b.pdf>
 
-XDM is defined as ITI-32: Distribute Document Set on Media.  This can be found in section 3.32 of the same document.
+         XDM is defined as ITI-32: Distribute Document Set on Media.  This can be found in section 3.32 of the same document.
 
-A Google Group for implementators of these specifications can be found
+         A Google Group for implementators of these specifications can be found
 here: <https://groups.google.com/forum/#!forum/ihe-xds-implementors>.
