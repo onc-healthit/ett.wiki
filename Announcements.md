@@ -8,6 +8,16 @@ The current release schedule for usability improvements is as follows:
 
 * Release 2.3.5: Aug 16th, Monthly Updates and Fixes
 
-* Release 2.3.5.1: Aug 27th, C-CDA Validator Update 
+* Release 2.3.5.1: Aug 27th, C-CDA Validator Update
+
+* Release 2.3.6: Sept 24th, Combined Monthly Update
+
+* Release 2.3.7: Oct 18th, Monthly Updates and Fixes
+
+* Release 2.3.7.1: Oct 29th, C-CDA Validator Update
+
+* Release 2.3.8: Nov 15th, Monthly Updates and Fixes
+
+* Release 2.3.8.1: Nov 26th, C-CDA Validator Update
 
 C-CDA Validator updates will be provided on the last Monday of each month.
