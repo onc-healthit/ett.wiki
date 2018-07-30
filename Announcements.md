@@ -2,8 +2,6 @@ ONC's Edge Testing Tool provides transport and content validation for the 2014-2
 
 The current release schedule for usability improvements is as follows:  
 
-* Release 2.3.4: July 19th, Monthly Updates and Fixes
-
 * Release 2.3.4.1: July 30th, C-CDA Validator Update
 
 * Release 2.3.5: Aug 16th, Monthly Updates and Fixes
