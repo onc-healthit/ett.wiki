@@ -94,6 +94,12 @@ could not trust any certificates for recipient H.......@....com
 
 ## Direct Edge -- SMTP/POP/IMAP ##
 
+* Q: We are having issues running SMTP Test 8, 14, 18 (Send) and SMTP MT Test 46, the credentials don't work.
+
+     * A: Please look at the information in the 'More Info' pages for the credentials required to run these tests.
+-	SMTP Test 8, 14, 18 (Send): wellformed1@ttpedge.sitenv.org,  vendoraccount@ttpds.sitenv.org / vendortesting123
+-	SMTP MT Test 46: wellformed14@ttpds.sitenv.org,  vendoraccount@ttpds.sitenv.org / vendortesting123
+
 * Q: We are testing SMTP Test 8, 14 (Send), per the test in the ETT and following the user guide and it keeps failing.  Do we need to install a certificate for this test?  We also checked our Direct server and it works with the other Direct protocol tests.
 
     * A: This is a SMTP protocol test, not a DIRECT test.   If you send using Direct to an SMTP endpoint, it will always fail.  A Direct message employs an encryption standard using the certificates published in DNS/LDAP built on the top of SMTP to allow the secure exchange of messages; whereas, plain SMTP does not.
