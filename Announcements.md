@@ -4,7 +4,7 @@ The current release schedule for usability improvements is as follows:
 
 * Release 2.3.11: 3/25/2019, Monthly Updates, Fixes, and C-CDA Validator Update
 
-* Release 2.3.11.1: 3/28/2019: Fix to for header to MT tests 39, 40 and 41
+* Release 2.3.11.1: 3/28/2019: Fix to header - MT tests 39, 40 and 41
 
 * Release 2.3.12: 4/29/2019, Monthly Updates, Fixes, and C-CDA Validator Update
 
