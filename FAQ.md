@@ -153,6 +153,10 @@ Using these settings, the SUT can email to wellformed14@ttpds.sitenv.org via a d
  emails are relayed and processing through ttps.sitenv.org. I am able to pass with this approach.  
 The James Certificate is used to encrypt the communication with SMTP/POP/IMAP protocols.
 
+* Q: SMTP MT Test 46 Certificate Issue: We have installed the Trust Anchor from the TTP site. However, when I attempt to send I got an error as unable to find domain bound certificate for this (wellformed14@ttpds.siten.org) address.  Is another way to discover their certificate?
+
+    * A: This is NOT a direct endpoint. You need to send an SMTP message. If you have you passed SMTP MT 17 and 45, this test should be similar.
+
 ## Direct Edge -- XDR ##
 
 * Q: XDR Test 16 says "Verify that Mutual TLS session is established between the Sender and the Receiver before transmitting data".  I don't fully understand what has to be in place for this test.  Do we need to submit a public certificate somewhere in our account that maps to a private key to tell the ETT to trust our system?
