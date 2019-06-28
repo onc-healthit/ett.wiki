@@ -155,6 +155,11 @@ The James Certificate is used to encrypt the communication with SMTP/POP/IMAP pr
 
 ## Direct Edge -- XDR ##
 
+* Q: XDR Test 16 says "Verify that Mutual TLS session is established between the Sender and the Receiver before transmitting data".  I don't fully understand what has to be in place for this test.  Do we need to submit a public certificate somewhere in our account that maps to a private key to tell the ETT to trust our system?
+
+    * A: You have downloaded the direct certificates. These are NOT the certs for mutual TLS. You need to download the certs from the embedded URL above the XDR Test 13 test.
+
+
 * Q: The end point I've been testing with is the following: https://vs-... I also just tried running the XDR Validator, and seem to be running into errors there as well.
 
     * A: Please ensure you have installed the certificates needed for testing.  The Direct certificates can be found on the Direct Home page (https://ttpedge.sitenv.org/ttp/#/direct) and the XDR certificates can be found on the Edge XDR Page, just above the 'Your system as "Sender"' button (https://ttpedge.sitenv.org/ttp/#/edge/xdr).
