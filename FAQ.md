@@ -42,7 +42,7 @@ The document metadata is separate from the signing of the Direct message.
      https://ttpedge.sitenv.org/ttp/#/validators
 
      2. Another that some people have used:
-     https://sitenv.org/c-cda-validator
+     https://sitenv.org/sandbox-ccda/ccda-validator
 
     * A: The backend is the same; it’s simply a different interface.
 
