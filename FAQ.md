@@ -23,7 +23,7 @@ The document metadata is separate from the signing of the Direct message.
 
 * Q: Why am I not receiving a validation report?
 
-    * A: Please verify that you have registered your direct address with a corresponding contact address which is where the validation report will be delivered, see https://ttpedgetest.sitenv.org/ttp/#/direct/register.  If you have registered, please check the spam folder to see if the validation report has been held there.  Also, the local mailbox (the part before the '@' symbol) portion is case-sensitive;verify that the case in what was registered matches what is being sent.
+    * A: Please verify that you have registered your direct address with a corresponding contact address which is where the validation report will be delivered, see https://ttpedge.sitenv.org/ttp/#/direct/register.  If you have registered, please check the spam folder to see if the validation report has been held there.  Also, the local mailbox (the part before the '@' symbol) portion is case-sensitive;verify that the case in what was registered matches what is being sent.
 
 * Q: Why can't the ETT find my certificate via LDAP?
 
