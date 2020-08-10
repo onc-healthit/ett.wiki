@@ -10,6 +10,4 @@ The current release schedule for usability improvements is as follows:
    - Domain change to ETT.HealthIT.Gov and SITE.HealthIT.Gov, 
    - Monthly Updates, Fixes, and C-CDA Validator Update
 
-* Release 2.3.27: 9/28/2020, Monthly Updates, Fixes, and C-CDA Validator Update
-
 C-CDA Validator updates will be provided on the last Monday of each month, unless there is an exception.
